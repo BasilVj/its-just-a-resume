@@ -1,0 +1,151 @@
+Design Tokens Exported: Tailwind Config & CSS Custom Properties
+
+I have exported the design system tokens for "it's just a resume." into two ready-to-use artifacts in your project workspace:
+1. tailwind.config.js (tailwind.config.js)
+
+Configured for Tailwind CSS projects with support for both light and dark (class) modes:
+
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        surface: {
+          DEFAULT: '#FFFFFF',
+          muted: '#F9FAFB',
+          subtle: '#F3F4F6',
+          dark: '#121315',
+          'dark-dim': '#0D0E10',
+          'dark-bright': '#38393B',
+          'dark-container': '#1B1C1E',
+          'dark-elevated': '#222427',
+        },
+        border: {
+          light: '#E5E7EB',
+          subtle: '#F3F4F6',
+          dark: 'rgba(255, 255, 255, 0.08)',
+          'dark-subtle': 'rgba(255, 255, 255, 0.05)',
+        },
+        ink: {
+          primary: '#0D0E10',
+          secondary: '#4B5563',
+          tertiary: '#9CA3AF',
+          'dark-primary': '#EDEDED',
+          'dark-secondary': '#A1A1AA',
+          'dark-tertiary': '#71717A',
+        },
+        brand: {
+          emerald: {
+            DEFAULT: '#10B981',
+            hover: '#059669',
+            subtle: '#ECFDF5',
+            text: '#065F46',
+          },
+          celadon: {
+            DEFAULT: '#85D472',
+            glow: 'rgba(133, 212, 114, 0.25)',
+            subtle: 'rgba(133, 212, 114, 0.12)',
+            text: '#85D472',
+          },
+          glaucous: {
+            DEFAULT: '#4A6A9B',
+            light: '#6082B6',
+            subtle: 'rgba(74, 106, 155, 0.15)',
+            border: '#2C3E5B',
+          },
+        },
+        amber: {
+          badge: '#F59E0B',
+          'badge-bg': '#FEF3C7',
+          'badge-text': '#92400E',
+          'dark-badge-bg': 'rgba(245, 158, 11, 0.15)',
+          'dark-badge-text': '#FBBF24',
+        },
+      },
+      fontFamily: {
+        sans: ['Geist', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+      },
+      borderRadius: {
+        sm: '6px',
+        DEFAULT: '8px',
+        md: '10px',
+        lg: '12px',
+        xl: '14px',
+        '2xl': '16px',
+        pill: '9999px',
+      },
+      boxShadow: {
+        subtle: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        popover: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.06)',
+        'dark-popover': '0 20px 30px -10px rgba(0, 0, 0, 0.7)',
+        'glow-celadon': '0 0 20px -2px rgba(133, 212, 114, 0.35)',
+      },
+    },
+  },
+  plugins: [],
+};
+
+2. tokens.css (tokens.css)
+
+Standard CSS Custom Properties with automatic :root (light) and .dark / [data-theme="dark"] themes:
+
+:root {
+  /* Typography */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas, monospace;
+
+  /* Surfaces (Light Theme) */
+  --surface-canvas: #FFFFFF;
+  --surface-muted: #F9FAFB;
+  --surface-subtle: #F3F4F6;
+  --surface-container: #FFFFFF;
+
+  /* Borders & Dividers */
+  --border-default: #E5E7EB;
+  --border-subtle: #F3F4F6;
+
+  /* Ink / Text */
+  --ink-primary: #0D0E10;
+  --ink-secondary: #4B5563;
+  --ink-tertiary: #9CA3AF;
+
+  /* Brand Accents */
+  --brand-primary: #10B981;
+  --brand-primary-hover: #059669;
+  --brand-primary-subtle: #ECFDF5;
+  --brand-secondary: #4A6A9B;
+  --brand-celadon: #85D472;
+  --amber-badge: #F59E0B;
+  --amber-badge-bg: #FEF3C7;
+  --amber-badge-text: #92400E;
+
+  /* Radii & Layout */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+  --sidebar-width-expanded: 288px;
+  --sidebar-width-collapsed: 72px;
+}
+
+.dark, [data-theme="dark"] {
+  --surface-canvas: #121315;
+  --surface-muted: #1B1C1E;
+  --surface-subtle: #0D0E10;
+  --surface-container: #1B1C1E;
+
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --ink-primary: #EDEDED;
+  --ink-secondary: #A1A1AA;
+  --ink-tertiary: #71717A;
+
+  --brand-primary: #85D472;
+  --brand-primary-hover: #98E085;
+  --brand-primary-subtle: rgba(133, 212, 114, 0.15);
+  --brand-secondary: #6082B6;
+}
+
+Both documents have been generated and saved directly to your workspace.
