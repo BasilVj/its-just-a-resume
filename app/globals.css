@@ -12,7 +12,10 @@
     --color-brand-hover: var(--brand-hover);
     --color-brand-foreground: var(--brand-foreground);
     --shadow-subtle: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 4px 20px -2px rgba(12, 13, 14, 0.05), 0 2px 6px -2px rgba(12, 13, 14, 0.03);
     --shadow-card-hover: 0 14px 34px -4px rgba(12, 13, 14, 0.08), 0 4px 12px -2px rgba(12, 13, 14, 0.04);
+    --shadow-paper: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 4px 10px -4px rgba(0, 0, 0, 0.04);
+    --shadow-button: 0 2px 8px -1px rgba(0, 208, 132, 0.35);
     --shadow-sidebar: 1px 0 10px rgba(0, 0, 0, 0.02);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
