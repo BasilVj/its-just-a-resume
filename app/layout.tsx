@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import { CreateResumeProvider } from "@/components/home/CreateResumeProvider";
 import { AppSidebar } from "@/components/layout/sidebar/AppSidebar";
 import { MobileHeader } from "@/components/layout/header/MobileHeader";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
@@ -30,11 +31,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-svh">
         <TooltipProvider>
           <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset>
-              <MobileHeader />
-              {children}
-            </SidebarInset>
+            <CreateResumeProvider>
+              <AppSidebar />
+              <SidebarInset>
+                <MobileHeader />
+                {children}
+              </SidebarInset>
+            </CreateResumeProvider>
           </SidebarProvider>
         </TooltipProvider>
       </body>

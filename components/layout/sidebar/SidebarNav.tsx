@@ -1,4 +1,7 @@
+"use client"
+
 import { LockKeyhole } from "lucide-react"
+import { usePathname } from "next/navigation"
 
 import {
   SidebarContent,
@@ -66,7 +69,15 @@ function NavBadgeView({ badge }: { badge: NavBadge }) {
   )
 }
 
+function isCurrent(href: string | undefined, pathname: string) {
+  if (!href) return false
+  if (href === "/") return pathname === "/"
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
 export function SidebarNav() {
+  const pathname = usePathname()
+
   return (
     <SidebarContent>
       <SidebarGroup className="mt-1 px-3 py-0">
@@ -74,11 +85,13 @@ export function SidebarNav() {
           <SidebarMenu className="gap-1">
             {navLinks.map((link) => {
               const Icon = link.icon
+              const active = isCurrent(link.href, pathname)
 
               return (
                 <SidebarMenuItem key={link.label}>
                   <SidebarMenuButton
-                    isActive={link.active}
+                    isActive={active}
+                    aria-current={active ? "page" : undefined}
                     tooltip={link.tooltip}
                     aria-disabled={link.disabled || undefined}
                     tabIndex={link.disabled ? -1 : undefined}
@@ -92,10 +105,10 @@ export function SidebarNav() {
                         <a href={link.href} />
                       ) : undefined
                     }
-                    className={navButtonClass(link.active, link.disabled)}
+                    className={navButtonClass(active, link.disabled)}
                   >
                     <Icon
-                      className={navIconClass(link.active, link.disabled)}
+                      className={navIconClass(active, link.disabled)}
                       style={{ width: 18, height: 18 }}
                     />
                     <span className="truncate">{link.label}</span>

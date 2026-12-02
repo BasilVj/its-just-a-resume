@@ -18,7 +18,7 @@ export function VaultUsage() {
           Zero alignment tragedies.
         </span>
         <a
-          href="#"
+          href="/pricing"
           className="text-[11px] font-semibold text-emerald-700 hover:text-emerald-800"
         >
           Unlimited $5/yr →

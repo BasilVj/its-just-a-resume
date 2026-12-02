@@ -2,10 +2,12 @@
 
 import { PanelRight } from "lucide-react"
 
+import { useCreateResume } from "@/components/home/CreateResumeProvider"
 import { useSidebar } from "@/components/ui/sidebar"
 
 export function MobileHeader() {
   const { toggleSidebar } = useSidebar()
+  const { openCreateResume } = useCreateResume()
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between border-b border-neutral-200/80 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
@@ -23,6 +25,7 @@ export function MobileHeader() {
       <button
         type="button"
         title="New Resume"
+        onClick={openCreateResume}
         className="flex size-8 items-center justify-center rounded-md bg-brand text-base font-bold text-brand-foreground shadow-sm transition-all hover:scale-105 active:scale-95"
       >
         +

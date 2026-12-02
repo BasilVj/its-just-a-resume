@@ -75,9 +75,12 @@ export function ProfileMenu() {
             </span>
           </div>
         </div>
-        <DropdownMenuItem className="rounded-xl px-3 py-2 text-xs font-medium">
+        <DropdownMenuItem
+          className="rounded-xl px-3 py-2 text-xs font-medium"
+          render={<a href="/account" />}
+        >
           <User className="text-neutral-400" />
-          Account &amp; Profile
+          Account & Profile
         </DropdownMenuItem>
         <DropdownMenuItem className="justify-between rounded-xl px-3 py-2 text-xs font-medium">
           <span className="flex items-center gap-2.5">

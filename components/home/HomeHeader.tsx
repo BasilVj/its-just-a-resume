@@ -1,8 +1,13 @@
+"use client"
+
 import { Plus, Upload } from "lucide-react"
 
+import { useCreateResume } from "@/components/home/CreateResumeProvider"
 import { Button } from "@/components/ui/button"
 
 export function HomeHeader() {
+  const { openCreateResume, openImportResume } = useCreateResume()
+
   return (
     <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
       <div className="max-w-2xl">
@@ -22,6 +27,7 @@ export function HomeHeader() {
         <Button
           type="button"
           variant="outline"
+          onClick={openImportResume}
           className="h-10 gap-2 rounded-xl border-neutral-200/80 bg-white px-4 text-sm font-medium shadow-subtle hover:scale-[1.01] hover:bg-neutral-50"
         >
           <Upload size={18} className="text-neutral-500" />
@@ -32,6 +38,7 @@ export function HomeHeader() {
         </Button>
         <Button
           type="button"
+          onClick={openCreateResume}
           className="group/create h-10 gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-brand-foreground shadow-button hover:scale-[1.02] hover:bg-brand-hover active:scale-[0.99]"
         >
           <Plus

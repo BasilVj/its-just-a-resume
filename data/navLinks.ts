@@ -8,7 +8,6 @@ export const navLinks: NavLink[] = [
     href: "/",
     icon: FileText,
     tooltip: "Resumes",
-    active: true,
     badge: { kind: "count", value: "4" },
   },
   {
@@ -20,7 +19,7 @@ export const navLinks: NavLink[] = [
   },
   {
     label: "Pricing",
-    href: "#",
+    href: "/pricing",
     icon: CreditCard,
     tooltip: "Pricing",
     badge: { kind: "price", value: "$5/yr" },

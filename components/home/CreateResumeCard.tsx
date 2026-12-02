@@ -1,11 +1,19 @@
+"use client"
+
 import { ArrowRight, Check, Plus, Zap } from "lucide-react"
 
+import { useCreateResume } from "@/components/home/CreateResumeProvider"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 
 export function CreateResumeCard() {
+  const { openCreateResume } = useCreateResume()
+
   return (
-    <Card className="group min-h-[460px] cursor-pointer items-center justify-center gap-0 rounded-3xl border-2 border-dashed border-neutral-300 bg-gradient-to-b from-white to-emerald-50/30 p-8 py-8 text-center shadow-none ring-0 transition-all duration-200 hover:border-emerald-500 hover:shadow-card">
+    <Card
+      onClick={openCreateResume}
+      className="group min-h-[460px] cursor-pointer items-center justify-center gap-0 rounded-3xl border-2 border-dashed border-neutral-300 bg-gradient-to-b from-white to-emerald-50/30 p-8 py-8 text-center shadow-none ring-0 transition-all duration-200 hover:border-emerald-500 hover:shadow-card"
+    >
       <div className="mb-4 flex size-16 items-center justify-center rounded-2xl border border-neutral-200/90 bg-white text-foreground shadow-subtle transition-all group-hover:scale-110 group-hover:border-emerald-500 group-hover:bg-brand group-hover:text-brand-foreground">
         <Plus size={32} strokeWidth={2.25} />
       </div>
@@ -45,6 +53,7 @@ export function CreateResumeCard() {
       <Button
         type="button"
         variant="outline"
+        onClick={openCreateResume}
         className="mt-6 h-auto gap-1.5 rounded-xl border-neutral-200/90 bg-white px-5 py-2 text-xs font-semibold shadow-subtle group-hover:border-transparent group-hover:bg-primary group-hover:text-primary-foreground"
       >
         <span>Create new resume</span>
