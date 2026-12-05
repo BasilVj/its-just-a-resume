@@ -2,7 +2,6 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
   useEffect,
   useState,
@@ -28,11 +27,11 @@ export function CreateResumeProvider({
 }) {
   const [open, setOpen] = useState(false)
   const [importOpen, setImportOpen] = useState(false)
-  const openCreateResume = useCallback(() => setOpen(true), [])
-  const openImportResume = useCallback(() => {
+  const openCreateResume = () => setOpen(true)
+  const openImportResume = () => {
     setOpen(false)
     setImportOpen(true)
-  }, [])
+  }
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {

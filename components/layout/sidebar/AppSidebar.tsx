@@ -1,5 +1,3 @@
-"use client"
-
 import { Sidebar, SidebarFooter } from "@/components/ui/sidebar"
 
 import { NewResumeButton } from "@/components/layout/sidebar/NewResumeButton"

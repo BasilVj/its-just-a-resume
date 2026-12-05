@@ -1,10 +1,8 @@
-import {
-  BillingCadenceProvider,
-  ProPlanCard,
-} from "@/components/pricing/billing-cadence"
+import { BillingCadenceProvider } from "@/components/pricing/billing-cadence"
 import { PricingFaq } from "@/components/pricing/PricingFaq"
 import { PricingFooter } from "@/components/pricing/PricingFooter"
 import { PricingHeader } from "@/components/pricing/PricingHeader"
+import { ProPlanCard } from "@/components/pricing/ProPlanCard"
 import { StarterPlanCard } from "@/components/pricing/StarterPlanCard"
 import { VaultQuotaCard } from "@/components/pricing/VaultQuotaCard"
 import { Separator } from "@/components/ui/separator"

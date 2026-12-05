@@ -1,31 +1,15 @@
 "use client"
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useState,
-  type ReactNode,
-} from "react"
-import { BadgeCheck, Lock, ShieldCheck, Zap } from "lucide-react"
+import { createContext, useContext, useState, type ReactNode } from "react"
+import { Lock, ShieldCheck } from "lucide-react"
 
-import { FeatureList } from "@/components/pricing/FeatureList"
-import {
-  cadenceCopy,
-  planCardClass,
-  proFeatures,
-  type Cadence,
-} from "@/data/pricing"
+import { cadenceCopy, type Cadence } from "@/data/pricing"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
@@ -50,9 +34,9 @@ function useBillingCadence() {
 
 export function BillingCadenceProvider({ children }: { children: ReactNode }) {
   const [cadence, setCadenceState] = useState<Cadence>("annual")
-  const setCadence = useCallback((next: Cadence) => {
+  const setCadence = (next: Cadence) => {
     setCadenceState(next)
-  }, [])
+  }
 
   return (
     <BillingCadenceContext.Provider value={{ cadence, setCadence }}>
@@ -101,32 +85,20 @@ export function BillingCadenceToggle() {
   )
 }
 
-export function ProPlanCard() {
+export function ProPlanOffer({
+  header,
+  features,
+}: {
+  header: ReactNode
+  features: ReactNode
+}) {
   const { cadence } = useBillingCadence()
   const pro = cadenceCopy[cadence]
 
   return (
-    <Card
-      className={`relative overflow-hidden bg-foreground text-white ring-0 ${planCardClass}`}
-    >
-      <div className="pointer-events-none absolute -top-16 -right-16 size-52 rounded-full bg-emerald-500/10 blur-3xl" />
+    <>
       <div className="relative z-10 flex flex-col">
-        <CardHeader className="border-b border-neutral-800">
-          <div>
-            <p className="mb-1 block font-mono text-xs font-semibold tracking-wider text-emerald-400 uppercase">
-              Tier 02 // Unlimited
-            </p>
-            <CardTitle className="text-2xl font-bold tracking-tight text-white">
-              Pro Architect
-            </CardTitle>
-          </div>
-          <CardAction>
-            <Badge className="h-auto gap-1.5 rounded-full border-emerald-500/30 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-semibold text-brand uppercase">
-              <Zap className="size-3.5" />
-              Recommended
-            </Badge>
-          </CardAction>
-        </CardHeader>
+        {header}
         <CardContent className="py-5">
           <div className="flex items-baseline gap-1.5">
             <span className="text-4xl font-bold tracking-tight text-white">
@@ -140,18 +112,7 @@ export function ProPlanCard() {
             {pro.detail}
           </CardDescription>
         </CardContent>
-        <CardContent className="border-t border-neutral-800 pt-4">
-          <span className="mb-3.5 block font-mono text-xs font-medium tracking-wider text-emerald-400 uppercase">
-            Everything in Starter, Plus:
-          </span>
-          <FeatureList
-            features={proFeatures}
-            icon={BadgeCheck}
-            listClassName="flex flex-col gap-3 text-sm text-neutral-300"
-            iconClassName="mt-0.5 size-[18px] shrink-0 text-brand"
-            leadClassName="font-semibold text-white"
-          />
-        </CardContent>
+        {features}
       </div>
       <CardFooter className="relative z-10 flex-col items-stretch gap-2.5 border-0 bg-transparent pt-6 sm:pt-8">
         <Button
@@ -170,6 +131,6 @@ export function ProPlanCard() {
           <span>Cancel anytime in 1-click</span>
         </div>
       </CardFooter>
-    </Card>
+    </>
   )
 }

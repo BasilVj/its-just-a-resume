@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useMemo, useState } from "react"
+import { useState } from "react"
 
 import { HomeHeader } from "@/components/home/HomeHeader"
 import { ResumeListing } from "@/components/home/ResumeListing"
@@ -32,20 +32,13 @@ export function HomeScreen() {
   const [query, setQuery] = useState("")
   const [filter, setFilter] = useState<ResumeFilter>("all")
   const [sort, setSort] = useState<ResumeSort>("edited")
-  const clearQuery = useCallback(() => setQuery(""), [])
+  const clearQuery = () => setQuery("")
 
-  const searched = useMemo(
-    () => resumes.filter((resume) => matchesQuery(resume, query)),
-    [query]
-  )
+  const searched = resumes.filter((resume) => matchesQuery(resume, query))
 
-  const visibleResumes = useMemo(
-    () =>
-      searched
-        .filter((resume) => matchesFilter(resume, filter))
-        .sort(compareResumes(sort)),
-    [searched, filter, sort]
-  )
+  const visibleResumes = searched
+    .filter((resume) => matchesFilter(resume, filter))
+    .sort(compareResumes(sort))
 
   const draftCount = searched.filter(
     (resume) => resume.badge.tone === "draft"

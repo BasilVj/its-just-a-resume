@@ -1,4 +1,8 @@
+import { getVaultUsage } from "@/lib/vault"
+
 export function VaultUsage() {
+  const { used, cap, usedPercent } = getVaultUsage()
+
   return (
     <div className="flex flex-col gap-2 rounded-2xl border border-neutral-200/70 bg-neutral-50/80 p-3.5 group-data-[collapsible=icon]:hidden">
       <div className="flex items-center justify-between">
@@ -7,11 +11,14 @@ export function VaultUsage() {
           Free Vault
         </span>
         <span className="font-mono text-[11px] font-medium text-neutral-500">
-          4 of 10 used
+          {used} of {cap} used
         </span>
       </div>
       <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200/70">
-        <div className="h-full w-[40%] rounded-full bg-gradient-to-r from-emerald-500 to-brand" />
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-brand"
+          style={{ width: `${usedPercent}%` }}
+        />
       </div>
       <div className="flex items-center justify-between pt-0.5">
         <span className="text-[11px] text-neutral-500">
