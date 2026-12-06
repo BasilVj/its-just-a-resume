@@ -1,29 +1,44 @@
-"use client"
+"use client";
 
-import { ArrowRight, CirclePlus, LayoutTemplate, Terminal, Upload, X } from "lucide-react"
+import { useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  CirclePlus,
+  LayoutTemplate,
+  Terminal,
+  Upload,
+  X,
+} from "lucide-react";
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
   DialogContent,
   DialogDescription,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Kbd } from "@/components/ui/kbd"
+} from "@/components/ui/dialog";
+import { Kbd } from "@/components/ui/kbd";
 
 type CreateResumeDialogProps = {
-  open: boolean
-  onOpenChange: (open: boolean) => void
-  onImport: () => void
-}
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onImport: () => void;
+};
 
 export function CreateResumeDialog({
   open,
   onOpenChange,
   onImport,
 }: CreateResumeDialogProps) {
+  const router = useRouter();
+
+  const startGuidedFlow = () => {
+    onOpenChange(false);
+    router.push("/resume/form");
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -72,7 +87,11 @@ export function CreateResumeDialog({
             the visual form and raw LaTeX anytime.
           </DialogDescription>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border-2 border-neutral-200/80 bg-neutral-50/70 p-5 shadow-xs transition-all hover:border-emerald-500 hover:bg-emerald-50/40 hover:shadow-card">
+            <button
+              type="button"
+              onClick={startGuidedFlow}
+              className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border-2 border-neutral-200/80 bg-neutral-50/70 p-5 text-left shadow-xs transition-all hover:border-emerald-500 hover:bg-emerald-50/40 hover:shadow-card"
+            >
               <Badge className="absolute top-3 right-3 h-auto rounded-full border border-emerald-200 bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-800">
                 Recommended
               </Badge>
@@ -98,7 +117,7 @@ export function CreateResumeDialog({
                   className="text-emerald-600 transition-transform group-hover:translate-x-1"
                 />
               </div>
-            </div>
+            </button>
             <div className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border-2 border-neutral-200/80 bg-neutral-50/70 p-5 shadow-xs transition-all hover:border-neutral-900 hover:bg-neutral-100 hover:shadow-card">
               <Badge className="absolute top-3 right-3 h-auto rounded-full border-transparent bg-neutral-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-neutral-700">
                 Power Users
@@ -154,5 +173,5 @@ export function CreateResumeDialog({
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }
