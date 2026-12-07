@@ -218,7 +218,7 @@ export function ExperienceStep() {
         ))}
         <AddEntryButton onClick={addExperience}>
           <Plus />
-          Add Another Experience
+          Add Experience
         </AddEntryButton>
       </div>
     </div>
