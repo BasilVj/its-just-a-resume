@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: "Manage your account, profile, and subscription.",
 }
 
-export default function AccountPage() {
+const AccountPage = () => {
   return <AccountScreen />
 }
+
+export default AccountPage
+

@@ -5,7 +5,7 @@ import { Plus, Upload } from "lucide-react"
 import { useCreateResume } from "@/components/home/CreateResumeProvider"
 import { Button } from "@/components/ui/button"
 
-export function HomeHeader() {
+export const HomeHeader = () => {
   const { openCreateResume, openImportResume } = useCreateResume()
 
   return (

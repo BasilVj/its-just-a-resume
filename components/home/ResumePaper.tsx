@@ -1,14 +1,14 @@
 import type { ResumePreview, ResumeSkills } from "@/types/resume"
 
-function hasExperience(preview: ResumePreview) {
+const hasExperience = (preview: ResumePreview) => {
   return Boolean(preview.experience && preview.experience.roles.length > 0)
 }
 
-function hasSkills(skills: ResumeSkills | undefined) {
+const hasSkills = (skills: ResumeSkills | undefined) => {
   return Boolean(skills && skills.line.trim())
 }
 
-export function ResumePaper({ preview }: { preview: ResumePreview }) {
+export const ResumePaper = ({ preview }: { preview: ResumePreview }) => {
   const experience = hasExperience(preview) ? preview.experience : undefined
   const skills = hasSkills(preview.skills) ? preview.skills : undefined
 

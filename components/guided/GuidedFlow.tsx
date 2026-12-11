@@ -9,6 +9,7 @@ import { IdentityStep } from "@/components/guided/steps/IdentityStep";
 import { ProjectsStep } from "@/components/guided/steps/ProjectsStep";
 import { SkillsStep } from "@/components/guided/steps/SkillsStep";
 import { validateStep } from "@/lib/guided-resume/schema";
+import { commitDraftToPreview } from "@/lib/guided-resume/storage";
 import type { GuidedDraft } from "@/types/guided-resume";
 import { clampStep } from "@/util/guidedResume";
 import { resumeSections } from "@/data/resumeSections";
@@ -32,7 +33,7 @@ const renderStep = (step: number) => {
   }
 };
 
-export function GuidedFlow() {
+export const GuidedFlow = () => {
   const router = useRouter();
   const { draft, setDraft, setErrors, draftStatus, flushDraft } =
     useGuidedResume();
@@ -65,28 +66,37 @@ export function GuidedFlow() {
     moveTo(target);
   };
 
+  const openInWorkspace = (next: GuidedDraft) => {
+    commitDraftToPreview(next);
+    router.push("/preview");
+  };
+
   const handleSkip = () => {
-    if (isLast) return;
+    if (isLast) {
+      openInWorkspace({
+        ...draft,
+        step,
+        prevStep: step > 1 ? step - 1 : null,
+      });
+      return;
+    }
     moveTo(step + 1);
   };
 
   const handleContinue = () => {
     const result = validateStep(step, draft);
-    setDraft(result.draft);
     if (!result.success) {
+      setDraft(result.draft);
       setErrors(result.errors);
       return;
     }
 
     if (isLast) {
-      const finished: GuidedDraft = {
+      openInWorkspace({
         ...result.draft,
         step,
         prevStep: step > 1 ? step - 1 : null,
-      };
-      setDraft(finished);
-      flushDraft(finished);
-      router.push("/preview");
+      });
       return;
     }
 

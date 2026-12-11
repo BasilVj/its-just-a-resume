@@ -54,7 +54,7 @@ export const proFeatures: PricingFeature[] = [
   },
 ]
 
-export function getStarterFeatures(used: number): PricingFeature[] {
+export const getStarterFeatures = (used: number): PricingFeature[] => {
   return [
     {
       lead: "10 Resumes",

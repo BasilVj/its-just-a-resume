@@ -62,7 +62,7 @@ const identitySchema = z.object({
   linkedin: z.string(),
 })
 
-function withId<T extends { id: string }>(item: T): T {
+const withId = <T extends { id: string }>(item: T): T => {
   return item.id ? item : { ...item, id: crypto.randomUUID() }
 }
 
@@ -155,7 +155,7 @@ const stepSchemas = {
   5: z.array(projectItemSchema),
 } as const
 
-function withVisibleEntry(draft: GuidedDraft, step: number): GuidedDraft {
+const withVisibleEntry = (draft: GuidedDraft, step: number): GuidedDraft => {
   if (step === 2 && draft.experience.length === 0) {
     return { ...draft, experience: [createExperience()] }
   }
@@ -171,11 +171,11 @@ function withVisibleEntry(draft: GuidedDraft, step: number): GuidedDraft {
   return draft
 }
 
-function keepBlankStepEntries(
+const keepBlankStepEntries = (
   original: GuidedDraft,
   stripped: GuidedDraft,
   step: number
-): GuidedDraft {
+): GuidedDraft => {
   if (
     step === 2 &&
     original.experience.length > 0 &&
@@ -207,7 +207,7 @@ function keepBlankStepEntries(
   return stripped
 }
 
-function stepValue(step: number, draft: GuidedDraft) {
+const stepValue = (step: number, draft: GuidedDraft) => {
   switch (step) {
     case 1:
       return draft.identity
@@ -224,7 +224,7 @@ function stepValue(step: number, draft: GuidedDraft) {
   }
 }
 
-function stepPrefix(step: number) {
+const stepPrefix = (step: number) => {
   switch (step) {
     case 1:
       return "identity"
@@ -245,7 +245,7 @@ export type StepValidation =
   | { success: true; draft: GuidedDraft }
   | { success: false; draft: GuidedDraft; errors: Record<string, string> }
 
-export function validateStep(step: number, draft: GuidedDraft): StepValidation {
+export const validateStep = (step: number, draft: GuidedDraft): StepValidation => {
   const cleaned = withVisibleEntry(
     keepBlankStepEntries(draft, stripDraft(draft), step),
     step

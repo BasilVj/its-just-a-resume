@@ -5,7 +5,7 @@ import { PanelRight } from "lucide-react"
 import { useCreateResume } from "@/components/home/CreateResumeProvider"
 import { useSidebar } from "@/components/ui/sidebar"
 
-export function MobileHeader() {
+export const MobileHeader = () => {
   const { toggleSidebar } = useSidebar()
   const { openCreateResume } = useCreateResume()
 

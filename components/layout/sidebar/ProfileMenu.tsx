@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-export function ProfileMenu() {
+export const ProfileMenu = () => {
   const { used, cap, usedPercent } = getVaultUsage()
 
   return (

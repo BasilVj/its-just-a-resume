@@ -8,10 +8,10 @@ type GuidedFormHeaderProps = {
   onSaveAndExit: () => void;
 };
 
-export function GuidedFormHeader({
+export const GuidedFormHeader = ({
   draftStatus,
   onSaveAndExit,
-}: GuidedFormHeaderProps) {
+}: GuidedFormHeaderProps) => {
   return (
     <header className="z-20 flex w-full items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-6">
       <Button

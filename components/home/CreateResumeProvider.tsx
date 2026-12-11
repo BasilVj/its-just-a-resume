@@ -20,11 +20,11 @@ const CreateResumeContext = createContext<CreateResumeContextValue | null>(
   null
 )
 
-export function CreateResumeProvider({
+export const CreateResumeProvider = ({
   children,
 }: {
   children: ReactNode
-}) {
+}) => {
   const [open, setOpen] = useState(false)
   const [importOpen, setImportOpen] = useState(false)
   const openCreateResume = () => setOpen(true)
@@ -34,7 +34,7 @@ export function CreateResumeProvider({
   }
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
+    const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "n") {
         event.preventDefault()
         setOpen(true)
@@ -58,7 +58,7 @@ export function CreateResumeProvider({
   )
 }
 
-export function useCreateResume() {
+export const useCreateResume = () => {
   const context = useContext(CreateResumeContext)
   if (!context) {
     throw new Error("useCreateResume must be used within CreateResumeProvider")

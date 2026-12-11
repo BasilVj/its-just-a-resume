@@ -22,7 +22,7 @@ const faqIcons: Record<FaqIcon, LucideIcon> = {
   ats: ClipboardCheck,
 }
 
-export function PricingFaq() {
+export const PricingFaq = () => {
   return (
     <section className="mx-auto mt-4 flex w-full max-w-4xl flex-col gap-5">
       <div className="flex flex-col gap-2">

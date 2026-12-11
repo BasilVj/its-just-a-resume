@@ -17,7 +17,7 @@ import type { NavBadge } from "@/types/navLinks"
 const navItemClass =
   "h-auto gap-3 rounded-xl px-3.5 py-2.5 text-sm leading-5 transition-all group-data-[collapsible=icon]:justify-center"
 
-function navButtonClass(active?: boolean, disabled?: boolean) {
+const navButtonClass = (active?: boolean, disabled?: boolean) => {
   if (active) {
     return `${navItemClass} bg-neutral-100 font-medium text-foreground`
   }
@@ -29,7 +29,7 @@ function navButtonClass(active?: boolean, disabled?: boolean) {
   return `${navItemClass} text-neutral-600 hover:bg-neutral-50 hover:text-foreground`
 }
 
-function navIconClass(active?: boolean, disabled?: boolean) {
+const navIconClass = (active?: boolean, disabled?: boolean) => {
   if (active) {
     return "shrink-0 text-brand"
   }
@@ -41,7 +41,7 @@ function navIconClass(active?: boolean, disabled?: boolean) {
   return "shrink-0 text-neutral-400 transition-colors group-hover/menu-button:text-neutral-700"
 }
 
-function NavBadgeView({ badge }: { badge: NavBadge }) {
+const NavBadgeView = ({ badge }: { badge: NavBadge }) => {
   if (badge.kind === "count") {
     return (
       <span className="ml-auto rounded-full border border-neutral-200/60 bg-white px-2 py-0.5 font-mono text-[11px] leading-normal font-medium text-neutral-600 group-data-[collapsible=icon]:hidden">
@@ -69,13 +69,13 @@ function NavBadgeView({ badge }: { badge: NavBadge }) {
   )
 }
 
-function isCurrent(href: string | undefined, pathname: string) {
+const isCurrent = (href: string | undefined, pathname: string) => {
   if (!href) return false
   if (href === "/") return pathname === "/"
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export function SidebarNav() {
+export const SidebarNav = () => {
   const pathname = usePathname()
 
   return (

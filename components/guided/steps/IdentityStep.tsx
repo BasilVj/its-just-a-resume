@@ -17,11 +17,11 @@ import type { GuidedIdentity } from "@/types/guided-resume";
 const inputGroupClass =
   "h-auto rounded-lg border-neutral-200 bg-white shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-emerald-600 has-[[data-slot=input-group-control]:focus-visible]:ring-emerald-500/20";
 
-export function IdentityStep() {
+export const IdentityStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();
   const identity = draft.identity;
 
-  function update(field: keyof GuidedIdentity, value: string) {
+  const update = (field: keyof GuidedIdentity, value: string) => {
     clearError(`identity.${field}`);
     setDraft((current) => ({
       ...current,
@@ -140,7 +140,7 @@ export function IdentityStep() {
   );
 }
 
-function GitHubIcon() {
+const GitHubIcon = () => {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -153,7 +153,7 @@ function GitHubIcon() {
   );
 }
 
-function LinkedInIcon() {
+const LinkedInIcon = () => {
   return (
     <svg
       viewBox="0 0 24 24"

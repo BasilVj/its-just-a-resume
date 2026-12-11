@@ -8,19 +8,19 @@ import { ResumeSearch } from "@/components/home/ResumeSearch"
 import { resumes } from "@/data/resumes"
 import type { Resume, ResumeFilter, ResumeSort } from "@/types/resume"
 
-function matchesQuery(resume: Resume, query: string) {
+const matchesQuery = (resume: Resume, query: string) => {
   const normalized = query.trim().toLowerCase()
   if (!normalized) return true
   return resume.title.toLowerCase().includes(normalized)
 }
 
-function matchesFilter(resume: Resume, filter: ResumeFilter) {
+const matchesFilter = (resume: Resume, filter: ResumeFilter) => {
   if (filter === "drafts") return resume.badge.tone === "draft"
   if (filter === "starred") return resume.starred
   return true
 }
 
-function compareResumes(sort: ResumeSort) {
+const compareResumes = (sort: ResumeSort) => {
   return (left: Resume, right: Resume) => {
     if (sort === "title") return left.title.localeCompare(right.title)
     if (sort === "target") return left.target.localeCompare(right.target)
@@ -28,7 +28,7 @@ function compareResumes(sort: ResumeSort) {
   }
 }
 
-export function HomeScreen() {
+export const HomeScreen = () => {
   const [query, setQuery] = useState("")
   const [filter, setFilter] = useState<ResumeFilter>("all")
   const [sort, setSort] = useState<ResumeSort>("edited")

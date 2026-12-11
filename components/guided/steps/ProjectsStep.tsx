@@ -21,17 +21,17 @@ import {
 } from "@/lib/guided-resume/draft";
 import type { GuidedCustomSection, GuidedProject } from "@/types/guided-resume";
 
-export function ProjectsStep() {
+export const ProjectsStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();
 
-  function updateProject(id: string, patch: Partial<GuidedProject>) {
+  const updateProject = (id: string, patch: Partial<GuidedProject>) => {
     setDraft((current) => ({
       ...current,
       projects: updateById(current.projects, id, patch),
     }));
   }
 
-  function updateSection(id: string, patch: Partial<GuidedCustomSection>) {
+  const updateSection = (id: string, patch: Partial<GuidedCustomSection>) => {
     setDraft((current) => ({
       ...current,
       customSections: updateById(current.customSections, id, patch),

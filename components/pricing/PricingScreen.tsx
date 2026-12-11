@@ -7,7 +7,7 @@ import { StarterPlanCard } from "@/components/pricing/StarterPlanCard"
 import { VaultQuotaCard } from "@/components/pricing/VaultQuotaCard"
 import { Separator } from "@/components/ui/separator"
 
-export function PricingScreen() {
+export const PricingScreen = () => {
   return (
     <BillingCadenceProvider>
       <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-6 sm:px-6 sm:py-10 lg:px-8">

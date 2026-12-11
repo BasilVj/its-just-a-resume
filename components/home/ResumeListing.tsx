@@ -12,7 +12,7 @@ type ResumeListingProps = {
   onClear: () => void
 }
 
-export function ResumeListing({ resumes, query, onClear }: ResumeListingProps) {
+export const ResumeListing = ({ resumes, query, onClear }: ResumeListingProps) => {
   const trimmed = query.trim()
 
   if (resumes.length === 0) {

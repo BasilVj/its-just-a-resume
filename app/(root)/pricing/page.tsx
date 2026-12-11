@@ -8,6 +8,9 @@ export const metadata: Metadata = {
     "Simple, honest pricing. Keep 10 resumes free forever, or upgrade to Pro for unlimited resumes.",
 }
 
-export default function PricingPage() {
+const PricingPage = () => {
   return <PricingScreen />
 }
+
+export default PricingPage
+

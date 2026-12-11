@@ -18,11 +18,11 @@ export const emptyIdentity: GuidedIdentity = {
   linkedin: "",
 }
 
-export function createId() {
+export const createId = () => {
   return crypto.randomUUID()
 }
 
-export function createEmptyDraft(): GuidedDraft {
+export const createEmptyDraft = (): GuidedDraft => {
   return {
     step: 1,
     prevStep: null,
@@ -35,7 +35,7 @@ export function createEmptyDraft(): GuidedDraft {
   }
 }
 
-export function createExperience(): GuidedExperience {
+export const createExperience = (): GuidedExperience => {
   return {
     id: createId(),
     title: "",
@@ -48,7 +48,7 @@ export function createExperience(): GuidedExperience {
   }
 }
 
-export function createEducation(): GuidedEducation {
+export const createEducation = (): GuidedEducation => {
   return {
     id: createId(),
     degree: "",
@@ -59,7 +59,7 @@ export function createEducation(): GuidedEducation {
   }
 }
 
-export function createSkillCategory(): GuidedSkillCategory {
+export const createSkillCategory = (): GuidedSkillCategory => {
   return {
     id: createId(),
     name: "",
@@ -67,7 +67,7 @@ export function createSkillCategory(): GuidedSkillCategory {
   }
 }
 
-export function createProject(): GuidedProject {
+export const createProject = (): GuidedProject => {
   return {
     id: createId(),
     name: "",
@@ -77,7 +77,7 @@ export function createProject(): GuidedProject {
   }
 }
 
-export function createCustomSection(): GuidedCustomSection {
+export const createCustomSection = (): GuidedCustomSection => {
   return {
     id: createId(),
     title: "",
@@ -85,23 +85,23 @@ export function createCustomSection(): GuidedCustomSection {
   }
 }
 
-export function updateById<T extends { id: string }>(
+export const updateById = <T extends { id: string }>(
   items: T[],
   id: string,
   patch: Partial<T>
-) {
+) => {
   return items.map((item) => (item.id === id ? { ...item, ...patch } : item))
 }
 
-export function removeById<T extends { id: string }>(items: T[], id: string) {
+export const removeById = <T extends { id: string }>(items: T[], id: string) => {
   return items.filter((item) => item.id !== id)
 }
 
-function filled(value: string) {
+const filled = (value: string) => {
   return value.trim().length > 0
 }
 
-export function stripDraft(draft: GuidedDraft): GuidedDraft {
+export const stripDraft = (draft: GuidedDraft): GuidedDraft => {
   const identity = {
     fullName: draft.identity.fullName.trim(),
     headline: draft.identity.headline.trim(),

@@ -38,7 +38,7 @@ type ResumeSearchProps = {
   draftCount: number
 }
 
-export function ResumeSearch({
+export const ResumeSearch = ({
   value,
   onChange,
   onClear,
@@ -48,11 +48,11 @@ export function ResumeSearch({
   onSortChange,
   allCount,
   draftCount,
-}: ResumeSearchProps) {
+}: ResumeSearchProps) => {
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
+    const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault()
         inputRef.current?.focus()
@@ -138,7 +138,7 @@ export function ResumeSearch({
   )
 }
 
-function FilterPill({
+const FilterPill = ({
   active,
   onClick,
   children,
@@ -146,7 +146,7 @@ function FilterPill({
   active: boolean
   onClick: () => void
   children: ReactNode
-}) {
+}) => {
   return (
     <Button
       type="button"

@@ -31,7 +31,7 @@ const fieldClass = "h-10 rounded-xl bg-white px-3"
 
 type ProfileDraft = typeof profile
 
-function GitHubIcon() {
+const GitHubIcon = () => {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -44,7 +44,7 @@ function GitHubIcon() {
   )
 }
 
-function LinkedInIcon() {
+const LinkedInIcon = () => {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -57,11 +57,11 @@ function LinkedInIcon() {
   )
 }
 
-export function ProfileForm({ children }: { children: ReactNode }) {
+export const ProfileForm = ({ children }: { children: ReactNode }) => {
   const [saved, setSaved] = useState<ProfileDraft>(profile)
   const [draft, setDraft] = useState<ProfileDraft>(profile)
 
-  function update(field: keyof ProfileDraft, value: string) {
+  const update = (field: keyof ProfileDraft, value: string) => {
     setDraft((current) => ({ ...current, [field]: value }))
   }
 

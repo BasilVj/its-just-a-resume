@@ -1,7 +1,7 @@
 import { BillingCadenceToggle } from "@/components/pricing/billing-cadence"
 import { Badge } from "@/components/ui/badge"
 
-export function PricingHeader() {
+export const PricingHeader = () => {
   return (
     <header className="flex flex-col justify-between gap-6 pb-6 md:flex-row md:items-end sm:pb-8">
       <div className="max-w-2xl">

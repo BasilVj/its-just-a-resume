@@ -1,7 +1,7 @@
 import { FREE_VAULT_CAP } from "@/data/pricing"
 import { resumes } from "@/data/resumes"
 
-export function getVaultUsage(count = resumes.length) {
+export const getVaultUsage = (count = resumes.length) => {
   const used = count
   const remaining = FREE_VAULT_CAP - used
   const usedPercent = Math.round((used / FREE_VAULT_CAP) * 100)

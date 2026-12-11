@@ -42,7 +42,7 @@ const editedDotClass: Record<ResumeBadgeTone, string> = {
   draft: "bg-amber-400",
 }
 
-function BadgeIcon({ tone }: { tone: ResumeBadgeTone }) {
+const BadgeIcon = ({ tone }: { tone: ResumeBadgeTone }) => {
   if (tone === "ready") {
     return <Check size={13} className="text-emerald-600" />
   }
@@ -54,7 +54,7 @@ function BadgeIcon({ tone }: { tone: ResumeBadgeTone }) {
   return <span className="size-1.5 rounded-full bg-amber-500" />
 }
 
-export function ResumeCard({ resume }: { resume: Resume }) {
+export const ResumeCard = ({ resume }: { resume: Resume }) => {
   return (
     <Card className="group justify-between gap-0 rounded-3xl border border-neutral-200/80 bg-white py-0 shadow-card ring-0 transition-all duration-200 hover:border-neutral-300 hover:shadow-card-hover">
       <CardHeader className="flex flex-row items-start justify-between gap-3 p-5 pb-3">

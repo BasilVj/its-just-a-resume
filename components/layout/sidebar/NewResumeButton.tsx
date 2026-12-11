@@ -2,7 +2,7 @@
 
 import { useCreateResume } from "@/components/home/CreateResumeProvider"
 
-export function NewResumeButton() {
+export const NewResumeButton = () => {
   const { openCreateResume } = useCreateResume()
 
   return (

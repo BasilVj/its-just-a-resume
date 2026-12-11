@@ -15,7 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-export function StarterPlanCard() {
+export const StarterPlanCard = () => {
   const { used } = getVaultUsage()
 
   return (

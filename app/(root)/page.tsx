@@ -1,5 +1,8 @@
 import { HomeScreen } from "@/components/home/HomeScreen"
 
-export default function Home() {
+const Home = () => {
   return <HomeScreen />
 }
+
+export default Home
+

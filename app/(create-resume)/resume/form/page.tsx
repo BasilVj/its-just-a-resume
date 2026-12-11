@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: "Step-by-step guided resume builder.",
 }
 
-export default function NewResumePage() {
+const NewResumePage = () => {
   return <GuidedFlow />
 }
+
+export default NewResumePage
+

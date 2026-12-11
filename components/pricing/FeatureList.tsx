@@ -2,7 +2,7 @@ import type { LucideIcon } from "lucide-react"
 
 import type { PricingFeature } from "@/data/pricing"
 
-export function FeatureList({
+export const FeatureList = ({
   features,
   icon: Icon,
   listClassName,
@@ -14,7 +14,7 @@ export function FeatureList({
   listClassName: string
   iconClassName: string
   leadClassName: string
-}) {
+}) => {
   return (
     <ul className={listClassName}>
       {features.map((feature) => (

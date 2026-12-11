@@ -6,7 +6,7 @@ import { useCreateResume } from "@/components/home/CreateResumeProvider"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 
-export function CreateResumeCard() {
+export const CreateResumeCard = () => {
   const { openCreateResume } = useCreateResume()
 
   return (

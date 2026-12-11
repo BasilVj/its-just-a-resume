@@ -4,7 +4,7 @@ import { PanelLeft, PanelRight } from "lucide-react"
 
 import { SidebarHeader, useSidebar } from "@/components/ui/sidebar"
 
-export function SidebarBrand() {
+export const SidebarBrand = () => {
   const { state, toggleSidebar } = useSidebar()
 
   return (

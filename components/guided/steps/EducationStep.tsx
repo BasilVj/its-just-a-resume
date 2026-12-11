@@ -19,10 +19,10 @@ import {
 } from "@/lib/guided-resume/draft";
 import type { GuidedEducation } from "@/types/guided-resume";
 
-export function EducationStep() {
+export const EducationStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();
 
-  function update(id: string, patch: Partial<GuidedEducation>) {
+  const update = (id: string, patch: Partial<GuidedEducation>) => {
     setDraft((current) => ({
       ...current,
       education: updateById(current.education, id, patch),

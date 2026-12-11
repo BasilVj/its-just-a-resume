@@ -6,7 +6,7 @@ import { SidebarBrand } from "@/components/layout/sidebar/SidebarBrand"
 import { SidebarNav } from "@/components/layout/sidebar/SidebarNav"
 import { VaultUsage } from "@/components/layout/sidebar/VaultUsage"
 
-export function AppSidebar() {
+export const AppSidebar = () => {
   return (
     <Sidebar collapsible="icon" className="border-sidebar-border shadow-sidebar">
       <SidebarBrand />

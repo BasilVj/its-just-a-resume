@@ -13,7 +13,7 @@ import {
 const cardClass =
   "gap-0 rounded-2xl bg-white py-5 shadow-subtle ring-neutral-200/80 [--card-spacing:--spacing(5)] sm:py-6 sm:[--card-spacing:--spacing(6)]"
 
-export function DataManagementCard() {
+export const DataManagementCard = () => {
   const { used } = getVaultUsage()
 
   return (

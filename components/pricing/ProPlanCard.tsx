@@ -12,7 +12,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 
-export function ProPlanCard() {
+export const ProPlanCard = () => {
   return (
     <Card
       className={`relative overflow-hidden bg-foreground text-white ring-0 ${planCardClass}`}
@@ -26,7 +26,7 @@ export function ProPlanCard() {
   )
 }
 
-function ProPlanHeader() {
+const ProPlanHeader = () => {
   return (
     <CardHeader className="border-b border-neutral-800">
       <div>
@@ -47,7 +47,7 @@ function ProPlanHeader() {
   )
 }
 
-function ProPlanFeatures() {
+const ProPlanFeatures = () => {
   return (
     <CardContent className="border-t border-neutral-800 pt-4">
       <span className="mb-3.5 block font-mono text-xs font-medium tracking-wider text-emerald-400 uppercase">

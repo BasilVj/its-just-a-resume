@@ -20,6 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Kbd } from "@/components/ui/kbd";
+import { resetActiveDraft } from "@/lib/guided-resume/storage";
 
 type CreateResumeDialogProps = {
   open: boolean;
@@ -27,14 +28,15 @@ type CreateResumeDialogProps = {
   onImport: () => void;
 };
 
-export function CreateResumeDialog({
+export const CreateResumeDialog = ({
   open,
   onOpenChange,
   onImport,
-}: CreateResumeDialogProps) {
+}: CreateResumeDialogProps) => {
   const router = useRouter();
 
   const startGuidedFlow = () => {
+    resetActiveDraft();
     onOpenChange(false);
     router.push("/resume/form");
   };

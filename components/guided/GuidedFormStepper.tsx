@@ -18,7 +18,7 @@ type GuidedFormStepperProps = {
   renderStep: (step: number) => JSX.Element | null;
 };
 
-export function GuidedFormStepper({
+export const GuidedFormStepper = ({
   step,
   isLast,
   meta,
@@ -26,7 +26,7 @@ export function GuidedFormStepper({
   onSkip,
   onContinue,
   renderStep,
-}: GuidedFormStepperProps) {
+}: GuidedFormStepperProps) => {
   return (
     <main className="flex w-full flex-1 justify-center overflow-y-auto px-3 py-4 sm:px-6 md:py-6">
       <div className="m-auto flex w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
@@ -55,16 +55,14 @@ export function GuidedFormStepper({
           </div>
 
           <div className="flex items-center gap-5">
-            {isLast ? null : (
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={onSkip}
-                className="h-auto px-0 text-xs font-medium text-neutral-500 hover:bg-transparent hover:text-neutral-800"
-              >
-                Skip Section
-              </Button>
-            )}
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={onSkip}
+              className="h-auto px-0 text-xs font-medium text-neutral-500 hover:bg-transparent hover:text-neutral-800"
+            >
+              Skip Section
+            </Button>
             <Button
               type="button"
               onClick={onContinue}

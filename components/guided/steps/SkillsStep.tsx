@@ -17,7 +17,7 @@ import {
   updateById,
 } from "@/lib/guided-resume/draft";
 
-export function SkillsStep() {
+export const SkillsStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();
 
   return (
@@ -79,7 +79,7 @@ export function SkillsStep() {
   );
 }
 
-function SkillCategoryCard({
+const SkillCategoryCard = ({
   id,
   name,
   tags,
@@ -97,10 +97,10 @@ function SkillCategoryCard({
   onNameChange: (name: string) => void;
   onTagsChange: (tags: string[]) => void;
   onRemove: () => void;
-}) {
+}) => {
   const [tagDraft, setTagDraft] = useState("");
 
-  function commitTag() {
+  const commitTag = () => {
     const next = tagDraft.trim();
     if (!next || tags.includes(next)) {
       setTagDraft("");

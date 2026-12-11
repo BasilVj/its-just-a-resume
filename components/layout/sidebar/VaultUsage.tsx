@@ -1,6 +1,6 @@
 import { getVaultUsage } from "@/lib/vault"
 
-export function VaultUsage() {
+export const VaultUsage = () => {
   const { used, cap, usedPercent } = getVaultUsage()
 
   return (

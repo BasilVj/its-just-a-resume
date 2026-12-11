@@ -9,13 +9,13 @@ export const guidedInputClass =
 
 export const guidedMonoInputClass = cn(guidedInputClass, "font-mono text-xs")
 
-export function StepIntro({
+export const StepIntro = ({
   title,
   description,
 }: {
   title: string
   description: string
-}) {
+}) => {
   return (
     <div className="mb-8">
       <h1 className="text-2xl font-semibold tracking-tight text-neutral-900 md:text-3xl">
@@ -28,7 +28,7 @@ export function StepIntro({
   )
 }
 
-export function GuidedField({
+export const GuidedField = ({
   label,
   htmlFor,
   required,
@@ -44,7 +44,7 @@ export function GuidedField({
   children: ReactNode
   className?: string
   action?: ReactNode
-}) {
+}) => {
   return (
     <div className={className}>
       <div className="mb-1.5 flex items-center justify-between gap-3">
@@ -63,7 +63,7 @@ export function GuidedField({
   )
 }
 
-export function AddEntryButton({
+export const AddEntryButton = ({
   children,
   onClick,
   className,
@@ -71,7 +71,7 @@ export function AddEntryButton({
   children: ReactNode
   onClick: () => void
   className?: string
-}) {
+}) => {
   return (
     <Button
       type="button"

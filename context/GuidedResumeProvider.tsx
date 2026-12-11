@@ -23,7 +23,7 @@ import type { GuidedDraft, GuidedResumeContextValue } from "@/types/guided-resum
 
 const GuidedResumeContext = createContext<GuidedResumeContextValue | null>(null)
 
-export function GuidedResumeProvider({ children }: { children: ReactNode }) {
+export const GuidedResumeProvider = ({ children }: { children: ReactNode }) => {
   const draft = useSyncExternalStore(
     subscribeDraft,
     getDraftSnapshot,
@@ -72,7 +72,7 @@ export function GuidedResumeProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function useGuidedResume() {
+export const useGuidedResume = () => {
   const context = useContext(GuidedResumeContext)
   if (!context) {
     throw new Error("useGuidedResume must be used within GuidedResumeProvider")

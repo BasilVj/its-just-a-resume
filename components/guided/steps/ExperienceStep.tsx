@@ -20,17 +20,17 @@ import {
 } from "@/lib/guided-resume/draft";
 import type { GuidedExperience } from "@/types/guided-resume";
 
-export function ExperienceStep() {
+export const ExperienceStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();
 
-  function update(id: string, patch: Partial<GuidedExperience>) {
+  const update = (id: string, patch: Partial<GuidedExperience>) => {
     setDraft((current) => ({
       ...current,
       experience: updateById(current.experience, id, patch),
     }));
   }
 
-  function addExperience() {
+  const addExperience = () => {
     clearError("experience");
     setDraft((current) => ({
       ...current,

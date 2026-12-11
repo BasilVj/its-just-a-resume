@@ -1,4 +1,4 @@
-export function PricingFooter() {
+export const PricingFooter = () => {
   return (
     <footer className="mx-auto flex w-full max-w-4xl flex-col items-center justify-between gap-4 pb-12 font-mono text-xs text-neutral-500 sm:flex-row">
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-start">

@@ -16,23 +16,23 @@ type ImportResumeDialogProps = {
   onOpenChange: (open: boolean) => void
 }
 
-function isAllowedResumeFile(name: string) {
+const isAllowedResumeFile = (name: string) => {
   const normalized = name.toLowerCase()
   return normalized.endsWith(".tex") || normalized.endsWith(".zip")
 }
 
-export function ImportResumeDialog({
+export const ImportResumeDialog = ({
   open,
   onOpenChange,
-}: ImportResumeDialogProps) {
+}: ImportResumeDialogProps) => {
   const inputRef = useRef<HTMLInputElement>(null)
   const [fileName, setFileName] = useState<string | null>(null)
 
-  function openPicker() {
+  const openPicker = () => {
     inputRef.current?.click()
   }
 
-  function onFileChange(event: ChangeEvent<HTMLInputElement>) {
+  const onFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (!file || !isAllowedResumeFile(file.name)) {
       event.target.value = ""
@@ -41,7 +41,7 @@ export function ImportResumeDialog({
     setFileName(file.name)
   }
 
-  function handleOpenChange(next: boolean) {
+  const handleOpenChange = (next: boolean) => {
     if (!next) {
       setFileName(null)
       if (inputRef.current) inputRef.current.value = ""

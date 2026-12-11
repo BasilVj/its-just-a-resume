@@ -22,7 +22,7 @@ const BillingCadenceContext = createContext<BillingCadenceContextValue | null>(
   null
 )
 
-function useBillingCadence() {
+const useBillingCadence = () => {
   const value = useContext(BillingCadenceContext)
   if (!value) {
     throw new Error(
@@ -32,7 +32,7 @@ function useBillingCadence() {
   return value
 }
 
-export function BillingCadenceProvider({ children }: { children: ReactNode }) {
+export const BillingCadenceProvider = ({ children }: { children: ReactNode }) => {
   const [cadence, setCadenceState] = useState<Cadence>("annual")
   const setCadence = (next: Cadence) => {
     setCadenceState(next)
@@ -45,7 +45,7 @@ export function BillingCadenceProvider({ children }: { children: ReactNode }) {
   )
 }
 
-export function BillingCadenceToggle() {
+export const BillingCadenceToggle = () => {
   const { cadence, setCadence } = useBillingCadence()
 
   return (
@@ -85,13 +85,13 @@ export function BillingCadenceToggle() {
   )
 }
 
-export function ProPlanOffer({
+export const ProPlanOffer = ({
   header,
   features,
 }: {
   header: ReactNode
   features: ReactNode
-}) {
+}) => {
   const { cadence } = useBillingCadence()
   const pro = cadenceCopy[cadence]
 
