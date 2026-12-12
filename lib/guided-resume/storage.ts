@@ -4,6 +4,7 @@ import type { GuidedDraft, DraftStatus } from "@/types/guided-resume"
 
 export const GUIDED_DRAFT_STORAGE_KEY = "guided-resume-draft"
 export const GUIDED_PREVIEW_STORAGE_KEY = "guided-resume-preview"
+const RAW_TEX_IMPORT_KEY = "raw-tex-import"
 
 const serverDraft = createEmptyDraft()
 let currentDraft = serverDraft
@@ -63,30 +64,47 @@ export const resetActiveDraft = () => {
   clearActiveDraft(true)
 }
 
-export const commitDraftToPreview = (draft: GuidedDraft) => {
+export const stageImportedTex = (source: string) => {
+  if (typeof window === "undefined") return
+  window.sessionStorage.setItem(RAW_TEX_IMPORT_KEY, source)
+}
+
+export const clearImportedTex = () => {
+  if (typeof window === "undefined") return
+  window.sessionStorage.removeItem(RAW_TEX_IMPORT_KEY)
+}
+
+export const takeImportedTex = (): string | null => {
+  if (typeof window === "undefined") return null
+  const value = window.sessionStorage.getItem(RAW_TEX_IMPORT_KEY)
+  if (value != null) window.sessionStorage.removeItem(RAW_TEX_IMPORT_KEY)
+  return value
+}
+
+export const commitTexToPreview = (source: string) => {
   clearPendingSave()
   if (typeof window !== "undefined") {
-    window.localStorage.setItem(
-      GUIDED_PREVIEW_STORAGE_KEY,
-      JSON.stringify({ status: "preview", draft })
-    )
+    window.localStorage.setItem(GUIDED_PREVIEW_STORAGE_KEY, source)
   }
   clearActiveDraft(false)
 }
 
-export const readPreviewDraft = (): GuidedDraft | null => {
-  if (typeof window === "undefined") return null
-
+const isLegacyPreviewDraft = (raw: string) => {
+  const trimmed = raw.trimStart()
+  if (!trimmed.startsWith("{")) return false
   try {
-    const raw = window.localStorage.getItem(GUIDED_PREVIEW_STORAGE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as { status?: string; draft?: unknown }
-    if (parsed.status !== "preview") return null
-    const draft = storedDraftSchema.safeParse(parsed.draft)
-    return draft.success ? draft.data : null
+    const parsed = JSON.parse(raw) as { status?: string }
+    return parsed.status === "preview"
   } catch {
-    return null
+    return false
   }
+}
+
+export const readPreviewTex = (): string | null => {
+  if (typeof window === "undefined") return null
+  const raw = window.localStorage.getItem(GUIDED_PREVIEW_STORAGE_KEY)
+  if (!raw || isLegacyPreviewDraft(raw)) return null
+  return raw
 }
 
 const ensureLoaded = () => {

@@ -9,7 +9,8 @@ import { IdentityStep } from "@/components/guided/steps/IdentityStep";
 import { ProjectsStep } from "@/components/guided/steps/ProjectsStep";
 import { SkillsStep } from "@/components/guided/steps/SkillsStep";
 import { validateStep } from "@/lib/guided-resume/schema";
-import { commitDraftToPreview } from "@/lib/guided-resume/storage";
+import { commitTexToPreview } from "@/lib/guided-resume/storage";
+import { buildResumeTex } from "@/lib/latex/build-resume-tex";
 import type { GuidedDraft } from "@/types/guided-resume";
 import { clampStep } from "@/util/guidedResume";
 import { resumeSections } from "@/data/resumeSections";
@@ -67,7 +68,7 @@ export const GuidedFlow = () => {
   };
 
   const openInWorkspace = (next: GuidedDraft) => {
-    commitDraftToPreview(next);
+    commitTexToPreview(buildResumeTex(next));
     router.push("/preview");
   };
 

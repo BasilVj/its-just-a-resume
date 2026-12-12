@@ -3,7 +3,7 @@
 import { ChevronsUpDown, Keyboard, LogOut, Sun, User } from "lucide-react"
 
 import { profile, profileInitials } from "@/data/profile"
-import { getVaultUsage } from "@/lib/vault"
+import { getVaultUsage } from "@/util/vault"
 import {
   DropdownMenu,
   DropdownMenuContent,

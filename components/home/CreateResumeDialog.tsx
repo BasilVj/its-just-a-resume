@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Kbd } from "@/components/ui/kbd";
-import { resetActiveDraft } from "@/lib/guided-resume/storage";
+import { clearImportedTex, resetActiveDraft } from "@/lib/guided-resume/storage";
 
 type CreateResumeDialogProps = {
   open: boolean;
@@ -39,6 +39,12 @@ export const CreateResumeDialog = ({
     resetActiveDraft();
     onOpenChange(false);
     router.push("/resume/form");
+  };
+
+  const startLatexFlow = () => {
+    clearImportedTex();
+    onOpenChange(false);
+    router.push("/resume/latex");
   };
 
   return (
@@ -120,7 +126,11 @@ export const CreateResumeDialog = ({
                 />
               </div>
             </button>
-            <div className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border-2 border-neutral-200/80 bg-neutral-50/70 p-5 shadow-xs transition-all hover:border-neutral-900 hover:bg-neutral-100 hover:shadow-card">
+            <button
+              type="button"
+              onClick={startLatexFlow}
+              className="group relative flex cursor-pointer flex-col justify-between rounded-2xl border-2 border-neutral-200/80 bg-neutral-50/70 p-5 text-left shadow-xs transition-all hover:border-neutral-900 hover:bg-neutral-100 hover:shadow-card"
+            >
               <Badge className="absolute top-3 right-3 h-auto rounded-full border-transparent bg-neutral-200 px-2 py-0.5 font-mono text-[10px] font-semibold text-neutral-700">
                 Power Users
               </Badge>
@@ -146,7 +156,7 @@ export const CreateResumeDialog = ({
                   className="text-neutral-700 transition-transform group-hover:translate-x-1"
                 />
               </div>
-            </div>
+            </button>
           </div>
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-neutral-200 bg-neutral-100/80 p-3.5">
             <div className="flex min-w-0 items-center gap-3">
@@ -158,8 +168,7 @@ export const CreateResumeDialog = ({
                   Already have a resume or Overleaf project?
                 </span>
                 <span className="text-[11px] text-neutral-500">
-                  Import raw .tex and we&apos;ll parse your sections
-                  automatically.
+                  Import a .tex file and open it in the raw editor.
                 </span>
               </div>
             </div>

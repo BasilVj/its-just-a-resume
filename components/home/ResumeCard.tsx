@@ -10,7 +10,7 @@ import {
   Trash2,
 } from "lucide-react"
 
-import { ResumePaper } from "@/components/home/ResumePaper"
+import { ResumePdfThumb } from "@/components/home/ResumePdfThumb"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -115,7 +115,7 @@ export const ResumeCard = ({ resume }: { resume: Resume }) => {
         </CardAction>
       </CardHeader>
 
-      <ResumePaper preview={resume.preview} />
+      <ResumePdfThumb preview={resume.preview} />
 
       <CardFooter className="flex-col items-stretch gap-3 border-0 bg-transparent p-5 pt-4">
         <div className="flex items-center justify-between text-xs text-neutral-500">

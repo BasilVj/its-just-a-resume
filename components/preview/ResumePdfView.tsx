@@ -7,21 +7,37 @@ const WORKER_SRC = "/pdfjs/pdf.worker.min.mjs"
 
 type ResumePdfViewProps = {
   pdf: Uint8Array | null
-  zoom: number
+  zoom?: number
   status: string
   onPageCount?: (pageCount: number) => void
+  variant?: "document" | "thumb"
 }
 
 export const ResumePdfView = ({
   pdf,
-  zoom,
+  zoom = 100,
   status,
   onPageCount,
+  variant = "document",
 }: ResumePdfViewProps) => {
   const docRef = useRef<PDFDocumentProxy | null>(null)
   const canvasRefs = useRef<Array<HTMLCanvasElement | null>>([])
+  const frameRef = useRef<HTMLDivElement>(null)
   const [pageCount, setPageCount] = useState(0)
   const [error, setError] = useState<string | null>(null)
+  const [frameWidth, setFrameWidth] = useState(0)
+  const isThumb = variant === "thumb"
+
+  useEffect(() => {
+    if (!isThumb) return
+    const node = frameRef.current
+    if (!node) return
+    const update = () => setFrameWidth(node.clientWidth)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [isThumb])
 
   useEffect(() => {
     if (!pdf) {
@@ -72,15 +88,20 @@ export const ResumePdfView = ({
 
     let cancelled = false
     const renders: RenderTask[] = []
+    const lastPage = isThumb ? 1 : pageCount
 
     ;(async () => {
-      const ratio = window.devicePixelRatio || 1
-      for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
+      const ratio = Math.max(window.devicePixelRatio || 1, isThumb ? 2 : 1)
+      const width = isThumb ? (frameRef.current?.clientWidth ?? frameWidth) : 0
+      if (isThumb && width <= 0) return
+      for (let pageNumber = 1; pageNumber <= lastPage; pageNumber += 1) {
         const canvas = canvasRefs.current[pageNumber - 1]
         if (!canvas || cancelled) return
         const page = await doc.getPage(pageNumber)
         if (cancelled) return
-        const viewport = page.getViewport({ scale: zoom / 100 })
+        const base = page.getViewport({ scale: 1 })
+        const scale = isThumb ? width / base.width : zoom / 100
+        const viewport = page.getViewport({ scale })
         canvas.width = Math.floor(viewport.width * ratio)
         canvas.height = Math.floor(viewport.height * ratio)
         canvas.style.width = `${viewport.width}px`
@@ -110,32 +131,58 @@ export const ResumePdfView = ({
       cancelled = true
       for (const render of renders) render.cancel()
     }
-  }, [pageCount, zoom])
+  }, [frameWidth, isThumb, pageCount, zoom])
 
-  if (!pdf || pageCount === 0) {
+  const pending = !pdf || pageCount === 0
+  const pendingLabel = error ?? (pdf ? "Rendering…" : status)
+
+  if (!isThumb && pending) {
     return (
       <div className="flex aspect-[8.5/11] w-[560px] max-w-full items-center justify-center bg-white px-6 text-center shadow-paper">
-        <p className="font-mono text-xs text-neutral-400">
-          {error ?? (pdf ? "Rendering…" : status)}
-        </p>
+        <p className="font-mono text-xs text-neutral-400">{pendingLabel}</p>
       </div>
     )
   }
 
   return (
-    <div className="flex w-max flex-col items-center gap-4">
-      {error ? (
-        <p className="font-mono text-xs text-rose-600">{error}</p>
-      ) : null}
-      {Array.from({ length: pageCount }, (_, index) => (
-        <canvas
-          key={index}
-          ref={(node) => {
-            canvasRefs.current[index] = node
-          }}
-          className="bg-white shadow-paper"
-        />
-      ))}
+    <div
+      ref={frameRef}
+      className={
+        isThumb
+          ? "h-full w-full overflow-hidden"
+          : "flex w-max flex-col items-center gap-4"
+      }
+    >
+      {isThumb && pending ? (
+        <div className="flex h-full items-center justify-center px-4 text-center">
+          <p className="font-mono text-[10px] leading-snug text-neutral-400">
+            {pendingLabel}
+          </p>
+        </div>
+      ) : (
+        <>
+          {error ? (
+            <p
+              className={
+                isThumb
+                  ? "px-3 pt-2 text-center font-mono text-[10px] text-rose-600"
+                  : "font-mono text-xs text-rose-600"
+              }
+            >
+              {error}
+            </p>
+          ) : null}
+          {Array.from({ length: isThumb ? Math.min(pageCount, 1) : pageCount }, (_, index) => (
+            <canvas
+              key={index}
+              ref={(node) => {
+                canvasRefs.current[index] = node
+              }}
+              className={isThumb ? "block bg-white" : "bg-white shadow-paper"}
+            />
+          ))}
+        </>
+      )}
     </div>
   )
 }

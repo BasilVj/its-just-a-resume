@@ -8,6 +8,7 @@ import { cn } from "cn"
 type EditorSurfaceProps = {
   source: string
   wrap: boolean
+  tone?: "light" | "dark"
   onChange: (value: string) => void
   onCaret: (line: number, column: number) => void
 }
@@ -23,23 +24,35 @@ const caretFrom = (value: string, offset: number) => {
 export const EditorSurface = ({
   source,
   wrap,
+  tone = "light",
   onChange,
   onCaret,
 }: EditorSurfaceProps) => {
   const gutterRef = useRef<HTMLDivElement>(null)
   const lines = source.split("\n")
-  
+  const dark = tone === "dark"
+
   const publishCaret = (element: HTMLTextAreaElement) => {
     const next = caretFrom(element.value, element.selectionStart ?? 0)
     onCaret(next.line, next.column)
   }
 
   return (
-    <div className="flex min-h-0 flex-1 overflow-hidden bg-white font-mono text-[12px] leading-5.5">
+    <div
+      className={cn(
+        "flex h-full min-h-0 flex-1 overflow-hidden font-mono text-[12px] leading-5.5",
+        dark ? "bg-[#1e1e1e]" : "bg-white"
+      )}
+    >
       <div
         ref={gutterRef}
         aria-hidden
-        className="w-12 shrink-0 overflow-hidden border-r border-neutral-200/60 bg-neutral-50/60 py-3 text-right font-mono text-[11px] text-neutral-400 select-none"
+        className={cn(
+          "h-full min-h-0 w-12 shrink-0 overflow-hidden border-r py-3 text-right font-mono text-[11px] leading-5.5 select-none",
+          dark
+            ? "border-white/10 bg-[#1a1b1e] text-neutral-500"
+            : "border-neutral-200/60 bg-neutral-50/60 text-neutral-400"
+        )}
       >
         {lines.map((_, index) => (
           <div key={index} className="px-2">
@@ -64,7 +77,10 @@ export const EditorSurface = ({
           }
         }}
         className={cn(
-          "scrollbar-slim field-sizing-fixed h-full min-h-0 flex-1 resize-none rounded-none border-0 bg-white px-3 py-3 font-mono text-[12px] leading-5.5 text-[#0c0d0e] shadow-none focus-visible:ring-0 sm:px-4",
+          "scrollbar-slim h-full min-h-0 flex-1 resize-none overflow-auto rounded-none border-0 px-3 py-3 font-mono text-[12px] leading-5.5 shadow-none field-sizing-fixed! focus-visible:ring-0 sm:px-4",
+          dark
+            ? "bg-[#1e1e1e] text-neutral-100 caret-neutral-100"
+            : "bg-white text-[#0c0d0e]",
           wrap ? "whitespace-pre-wrap" : "whitespace-pre"
         )}
       />

@@ -1,6 +1,6 @@
 import { FolderOpen } from "lucide-react"
 
-import { getVaultUsage } from "@/lib/vault"
+import { getVaultUsage } from "@/util/vault"
 import { Badge } from "@/components/ui/badge"
 import {
   Card,

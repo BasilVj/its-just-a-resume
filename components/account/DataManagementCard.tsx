@@ -1,6 +1,6 @@
 import { Download } from "lucide-react"
 
-import { getVaultUsage } from "@/lib/vault"
+import { getVaultUsage } from "@/util/vault"
 import { Button } from "@/components/ui/button"
 import {
   Card,

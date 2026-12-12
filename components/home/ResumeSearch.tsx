@@ -69,8 +69,9 @@ export const ResumeSearch = ({
   }, [onClear])
 
   return (
-    <div className="mt-8 flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-neutral-200/80 bg-white p-2.5 shadow-subtle md:flex-row md:items-center">
-      <InputGroup className="h-10 w-full max-w-md rounded-xl border-none bg-neutral-50/70 shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-emerald-400/40">
+    <div className="@container mt-8">
+    <div className="flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-neutral-200/80 bg-white p-2.5 shadow-subtle @min-[720px]:flex-row @min-[720px]:items-center">
+      <InputGroup className="h-10 w-full min-w-0 rounded-xl border-none bg-neutral-50/70 shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-transparent has-[[data-slot=input-group-control]:focus-visible]:ring-2 has-[[data-slot=input-group-control]:focus-visible]:ring-emerald-400/40 @min-[720px]:max-w-md @min-[720px]:flex-1">
         <InputGroupAddon className="pl-3.5 text-neutral-400">
           <Search size={18} />
         </InputGroupAddon>
@@ -91,7 +92,7 @@ export const ResumeSearch = ({
         </InputGroupAddon>
       </InputGroup>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:ml-auto md:pb-0">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-2 @min-[720px]:ml-auto">
         <FilterPill
           active={filter === "all"}
           onClick={() => onFilterChange("all")}
@@ -111,29 +112,29 @@ export const ResumeSearch = ({
           <Star size={12} className="text-amber-500" />
           <span>Starred</span>
         </FilterPill>
-      </div>
-
-      <div className="flex items-center gap-2 border-l border-neutral-200/60 pl-2">
-        <ArrowUpDown size={17} className="text-neutral-400" />
-        <Select
-          value={sort}
-          onValueChange={(next) => {
-            if (next) onSortChange(next)
-          }}
-        >
-          <SelectTrigger
-            aria-label="Sort resumes"
-            className="h-auto gap-1 border-none bg-transparent px-1 py-1.5 text-xs font-medium text-neutral-700 shadow-none focus-visible:ring-0"
+        <div className="flex items-center gap-2 border-l border-neutral-200/60 pl-2">
+          <ArrowUpDown size={17} className="text-neutral-400" />
+          <Select
+            value={sort}
+            onValueChange={(next) => {
+              if (next) onSortChange(next)
+            }}
           >
-            <SelectValue>{sortLabels[sort]}</SelectValue>
-          </SelectTrigger>
-          <SelectContent align="end">
-            <SelectItem value="edited">Last edited (recent)</SelectItem>
-            <SelectItem value="title">Title (A-Z)</SelectItem>
-            <SelectItem value="target">Target Company</SelectItem>
-          </SelectContent>
-        </Select>
+            <SelectTrigger
+              aria-label="Sort resumes"
+              className="h-auto gap-1 border-none bg-transparent px-1 py-1.5 text-xs font-medium text-neutral-700 shadow-none focus-visible:ring-0"
+            >
+              <SelectValue>{sortLabels[sort]}</SelectValue>
+            </SelectTrigger>
+            <SelectContent align="end">
+              <SelectItem value="edited">Last edited (recent)</SelectItem>
+              <SelectItem value="title">Title (A-Z)</SelectItem>
+              <SelectItem value="target">Target Company</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
+    </div>
     </div>
   )
 }

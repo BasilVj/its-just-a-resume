@@ -1,6 +1,7 @@
 "use client"
 
 import { CloudUpload, X } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useRef, useState, type ChangeEvent } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -10,40 +11,54 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { stageImportedTex } from "@/lib/guided-resume/storage"
 
 type ImportResumeDialogProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
-const isAllowedResumeFile = (name: string) => {
-  const normalized = name.toLowerCase()
-  return normalized.endsWith(".tex") || normalized.endsWith(".zip")
-}
+const isTexFile = (name: string) => name.toLowerCase().endsWith(".tex")
 
 export const ImportResumeDialog = ({
   open,
   onOpenChange,
 }: ImportResumeDialogProps) => {
+  const router = useRouter()
   const inputRef = useRef<HTMLInputElement>(null)
-  const [fileName, setFileName] = useState<string | null>(null)
+  const [file, setFile] = useState<File | null>(null)
+  const [reading, setReading] = useState(false)
 
   const openPicker = () => {
     inputRef.current?.click()
   }
 
   const onFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    if (!file || !isAllowedResumeFile(file.name)) {
+    const next = event.target.files?.[0]
+    if (!next || !isTexFile(next.name)) {
       event.target.value = ""
+      setFile(null)
       return
     }
-    setFileName(file.name)
+    setFile(next)
+  }
+
+  const openInEditor = async () => {
+    if (!file || reading) return
+    setReading(true)
+    const text = await file.text()
+    stageImportedTex(text)
+    setFile(null)
+    setReading(false)
+    if (inputRef.current) inputRef.current.value = ""
+    onOpenChange(false)
+    router.push("/resume/latex")
   }
 
   const handleOpenChange = (next: boolean) => {
     if (!next) {
-      setFileName(null)
+      setFile(null)
+      setReading(false)
       if (inputRef.current) inputRef.current.value = ""
     }
     onOpenChange(next)
@@ -77,7 +92,7 @@ export const ImportResumeDialog = ({
           <input
             ref={inputRef}
             type="file"
-            accept=".tex,.zip"
+            accept=".tex,text/x-tex"
             className="sr-only"
             onChange={onFileChange}
           />
@@ -91,11 +106,10 @@ export const ImportResumeDialog = ({
               className="mb-2 text-neutral-400 transition-colors group-hover:text-emerald-600"
             />
             <span className="text-sm font-semibold text-foreground">
-              Drop your .tex or .zip file here
+              Choose a .tex file
             </span>
             <span className="mt-0.5 text-xs text-neutral-500">
-              {fileName ??
-                "Overleaf exports, plain UTF-8 .tex files (up to 5MB)"}
+              {file?.name ?? "Plain UTF-8 .tex files"}
             </span>
           </button>
           <div className="flex items-center justify-between pt-1">
@@ -104,10 +118,11 @@ export const ImportResumeDialog = ({
             </span>
             <Button
               type="button"
-              onClick={openPicker}
+              disabled={!file || reading}
+              onClick={() => void openInEditor()}
               className="h-auto rounded-xl bg-foreground px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
             >
-              Upload & Clean Format
+              {reading ? "Opening…" : "Open in editor"}
             </Button>
           </div>
         </div>

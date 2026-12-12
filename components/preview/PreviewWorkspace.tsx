@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react"
 
-import { compileTex, STARTER_TEX } from "@/lib/compile-tex"
+import { useTexCompile } from "@/hooks/use-tex-compile"
+import { STARTER_TEX } from "@/lib/compile-tex"
+import { readPreviewTex } from "@/lib/guided-resume/storage"
 
 import { type EditorMode } from "./EditorModeSwitch"
 import { PreviewHeader } from "./PreviewHeader"
@@ -18,35 +20,17 @@ const nextZoom = (current: number, delta: number) =>
 
 export const PreviewWorkspace = () => {
   const [source, setSource] = useState(STARTER_TEX)
-  const [pdf, setPdf] = useState<Uint8Array | null>(null)
-  const [status, setStatus] = useState("Ready to compile")
-  const [compiling, setCompiling] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const [zoom, setZoom] = useState(100)
   const [wrap, setWrap] = useState(true)
   const [mode, setMode] = useState<EditorMode>("tex")
-  const compilingRef = useRef(false)
-
-  const compile = async () => {
-    if (compilingRef.current) return
-    compilingRef.current = true
-    setCompiling(true)
-    setStatus("Compiling…")
-    const result = await compileTex(source)
-    if (result.ok) {
-      setPdf(result.pdf)
-      setStatus("Compiled")
-    } else {
-      setStatus(result.message)
-    }
-    compilingRef.current = false
-    setCompiling(false)
-  }
+  const didLoadDraft = useRef(false)
+  const { pdf, status, compiling, compile } = useTexCompile()
 
   const onKeyDown = (event: KeyboardEvent) => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "s") {
       event.preventDefault()
-      void compile()
+      void compile(source)
     }
     if (event.key === "Escape") setFullscreen(false)
   }
@@ -55,6 +39,15 @@ export const PreviewWorkspace = () => {
     window.addEventListener("keydown", onKeyDown)
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [onKeyDown])
+
+  useEffect(() => {
+    if (didLoadDraft.current) return
+    didLoadDraft.current = true
+    const savedTex = readPreviewTex()
+    if (!savedTex) return
+    setSource(savedTex)
+    void compile(savedTex)
+  }, [compile])
 
   const changeZoom = (delta: number) => {
     setZoom((current) => nextZoom(current, delta))
@@ -78,7 +71,7 @@ export const PreviewWorkspace = () => {
             compiling={compiling}
             onChange={setSource}
             onToggleWrap={() => setWrap((current) => !current)}
-            onCompile={() => void compile()}
+            onCompile={() => void compile(source)}
           />
         ) : (
           <section
