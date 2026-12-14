@@ -3,6 +3,7 @@
 import { ChevronsUpDown, Keyboard, LogOut, Sun, User } from "lucide-react"
 
 import { profile, profileInitials } from "@/data/profile"
+import { useListedResumeCount } from "@/hooks/useResumeLibrary"
 import { getVaultUsage } from "@/util/vault"
 import {
   DropdownMenu,
@@ -13,7 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 export const ProfileMenu = () => {
-  const { used, cap, usedPercent } = getVaultUsage()
+  const { used, cap, usedPercent } = getVaultUsage(useListedResumeCount())
 
   return (
     <DropdownMenu>

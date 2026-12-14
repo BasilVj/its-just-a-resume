@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus, Sparkles, Trash2 } from "lucide-react";
+import { GripVertical, Plus, Sparkles, Trash2, X } from "lucide-react";
 
 import { useGuidedResume } from "@/context/GuidedResumeProvider";
 import {
@@ -18,8 +18,8 @@ import {
   createProject,
   removeById,
   updateById,
-} from "@/lib/guided-resume/draft";
-import type { GuidedCustomSection, GuidedProject } from "@/types/guided-resume";
+} from "@/lib/guidedResume/draft";
+import type { GuidedCustomSection, GuidedProject } from "@/types/guidedResume";
 
 export const ProjectsStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();
@@ -116,22 +116,64 @@ export const ProjectsStep = () => {
                 className={guidedInputClass}
               />
             </GuidedField>
-            <GuidedField
-              label="Key Impact Description"
-              htmlFor={`project-description-${project.id}`}
-            >
-              <Textarea
-                id={`project-description-${project.id}`}
-                rows={2}
-                value={project.description}
-                onChange={(event) =>
+            <div>
+              <p className="mb-2 text-xs font-medium text-neutral-700">
+                Key Impact (Impact Bullets)
+              </p>
+              <div className="space-y-2.5">
+                {project.bullets.map((bullet, bulletIndex) => (
+                  <div
+                    key={`${project.id}-bullet-${bulletIndex}`}
+                    className="flex items-start gap-2"
+                  >
+                    <GripVertical className="mt-2.5 size-4 text-neutral-300" />
+                    <Input
+                      value={bullet}
+                      aria-label={`Bullet ${bulletIndex + 1}`}
+                      onChange={(event) => {
+                        const bullets = project.bullets.map(
+                          (item, itemIndex) =>
+                            itemIndex === bulletIndex
+                              ? event.target.value
+                              : item,
+                        );
+                        updateProject(project.id, { bullets });
+                      }}
+                      className={guidedInputClass}
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Remove bullet"
+                      onClick={() =>
+                        updateProject(project.id, {
+                          bullets: project.bullets.filter(
+                            (_, itemIndex) => itemIndex !== bulletIndex,
+                          ),
+                        })
+                      }
+                      className="mt-1 text-neutral-400 hover:text-neutral-700"
+                    >
+                      <X />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() =>
                   updateProject(project.id, {
-                    description: event.target.value,
+                    bullets: [...project.bullets, ""],
                   })
                 }
-                className={`${guidedInputClass} min-h-20 resize-none`}
-              />
-            </GuidedField>
+                className="mt-3 h-auto px-2.5 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 hover:text-emerald-800"
+              >
+                <Plus />
+                Add Bullet Point
+              </Button>
+            </div>
           </article>
         ))}
         {draft.customSections.map((section) => (
@@ -201,7 +243,7 @@ export const ProjectsStep = () => {
             className="w-auto px-4 py-2.5"
           >
             <Plus />
-            Add Another Project
+            Add Project
           </AddEntryButton>
           <Button
             type="button"

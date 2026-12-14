@@ -15,7 +15,7 @@ import {
   createSkillCategory,
   removeById,
   updateById,
-} from "@/lib/guided-resume/draft";
+} from "@/lib/guidedResume/draft";
 
 export const SkillsStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();

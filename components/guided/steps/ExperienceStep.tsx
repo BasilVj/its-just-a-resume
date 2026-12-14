@@ -17,8 +17,8 @@ import {
   createExperience,
   removeById,
   updateById,
-} from "@/lib/guided-resume/draft";
-import type { GuidedExperience } from "@/types/guided-resume";
+} from "@/lib/guidedResume/draft";
+import type { GuidedExperience } from "@/types/guidedResume";
 
 export const ExperienceStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();

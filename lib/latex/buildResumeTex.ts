@@ -1,9 +1,9 @@
-import type { GuidedDraft } from "@/types/guided-resume"
+import type { GuidedDraft } from "@/types/guidedResume"
 
 import {
   toResumeDocument,
   type ResumeTemplate,
-} from "@/lib/latex/resume-document"
+} from "@/lib/latex/resumeDocument"
 import { defaultResumeTemplate } from "@/lib/latex/templates/default"
 
 export type { ResumeTemplate }

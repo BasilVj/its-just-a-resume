@@ -1,7 +1,10 @@
+"use client"
+
 import { CircleCheck, Lock } from "lucide-react"
 
 import { FeatureList } from "@/components/pricing/FeatureList"
 import { getStarterFeatures, planCardClass } from "@/data/pricing"
+import { useListedResumeCount } from "@/hooks/useResumeLibrary"
 import { getVaultUsage } from "@/util/vault"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -16,7 +19,7 @@ import {
 } from "@/components/ui/card"
 
 export const StarterPlanCard = () => {
-  const { used } = getVaultUsage()
+  const { used } = getVaultUsage(useListedResumeCount())
 
   return (
     <Card className={`bg-white ${planCardClass}`}>

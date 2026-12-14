@@ -1,5 +1,8 @@
+"use client"
+
 import { Download } from "lucide-react"
 
+import { useListedResumeCount } from "@/hooks/useResumeLibrary"
 import { getVaultUsage } from "@/util/vault"
 import { Button } from "@/components/ui/button"
 import {
@@ -14,7 +17,7 @@ const cardClass =
   "gap-0 rounded-2xl bg-white py-5 shadow-subtle ring-neutral-200/80 [--card-spacing:--spacing(5)] sm:py-6 sm:[--card-spacing:--spacing(6)]"
 
 export const DataManagementCard = () => {
-  const { used } = getVaultUsage()
+  const { used } = getVaultUsage(useListedResumeCount())
 
   return (
     <Card className={cardClass}>

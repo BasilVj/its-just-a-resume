@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 import { GuidedResumeProvider } from "@/context/GuidedResumeProvider";
 
@@ -7,7 +7,11 @@ const CreateResumeLayout = ({
 }: {
   children: ReactNode;
 }) => {
-  return <GuidedResumeProvider>{children}</GuidedResumeProvider>;
+  return (
+    <Suspense fallback={null}>
+      <GuidedResumeProvider>{children}</GuidedResumeProvider>
+    </Suspense>
+  );
 }
 
 export default CreateResumeLayout;

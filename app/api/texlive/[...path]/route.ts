@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import { TEXLIVE_MAX_BYTES, texliveUpstreamUrl } from "@/lib/texlive-proxy"
+import { TEXLIVE_MAX_BYTES, texliveUpstreamUrl } from "@/lib/texliveProxy"
 
 const assetHeaders = (status: number, filename: string): Headers => {
   const headers = new Headers()

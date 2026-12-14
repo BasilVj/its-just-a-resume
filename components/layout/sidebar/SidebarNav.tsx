@@ -12,6 +12,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { navLinks } from "@/data/navLinks"
+import { useListedResumeCount } from "@/hooks/useResumeLibrary"
 import type { NavBadge } from "@/types/navLinks"
 
 const navItemClass =
@@ -77,6 +78,7 @@ const isCurrent = (href: string | undefined, pathname: string) => {
 
 export const SidebarNav = () => {
   const pathname = usePathname()
+  const resumeCount = useListedResumeCount()
 
   return (
     <SidebarContent>
@@ -112,7 +114,15 @@ export const SidebarNav = () => {
                       style={{ width: 18, height: 18 }}
                     />
                     <span className="truncate">{link.label}</span>
-                    {link.badge ? <NavBadgeView badge={link.badge} /> : null}
+                    {link.badge ? (
+                      <NavBadgeView
+                        badge={
+                          link.badge.kind === "count"
+                            ? { ...link.badge, value: String(resumeCount) }
+                            : link.badge
+                        }
+                      />
+                    ) : null}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               )

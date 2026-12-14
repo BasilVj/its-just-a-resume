@@ -16,8 +16,8 @@ import {
   createEducation,
   removeById,
   updateById,
-} from "@/lib/guided-resume/draft";
-import type { GuidedEducation } from "@/types/guided-resume";
+} from "@/lib/guidedResume/draft";
+import type { GuidedEducation } from "@/types/guidedResume";
 
 export const EducationStep = () => {
   const { draft, setDraft, errors, clearError } = useGuidedResume();

@@ -11,7 +11,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog"
-import { stageImportedTex } from "@/lib/guided-resume/storage"
+import { newResume, saveResume } from "@/lib/resumeLibrary/storage"
 
 type ImportResumeDialogProps = {
   open: boolean
@@ -47,12 +47,13 @@ export const ImportResumeDialog = ({
     if (!file || reading) return
     setReading(true)
     const text = await file.text()
-    stageImportedTex(text)
+    const resume = newResume("latex", { tex: text })
+    saveResume(resume)
     setFile(null)
     setReading(false)
     if (inputRef.current) inputRef.current.value = ""
     onOpenChange(false)
-    router.push("/resume/latex")
+    router.push(`/resume/latex?id=${resume.id}`)
   }
 
   const handleOpenChange = (next: boolean) => {

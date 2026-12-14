@@ -1,3 +1,6 @@
+"use client"
+
+import { useListedResumeCount } from "@/hooks/useResumeLibrary"
 import { getVaultUsage } from "@/util/vault"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -18,7 +21,9 @@ const progressClass =
   "mt-2 w-full gap-0 [&_[data-slot=progress-indicator]]:bg-gradient-to-r [&_[data-slot=progress-indicator]]:from-emerald-500 [&_[data-slot=progress-indicator]]:to-brand [&_[data-slot=progress-track]]:h-1.5 [&_[data-slot=progress-track]]:bg-neutral-200"
 
 export const PlanStatusCard = () => {
-  const { used, remaining, usedPercent, cap } = getVaultUsage()
+  const { used, remaining, usedPercent, cap } = getVaultUsage(
+    useListedResumeCount()
+  )
 
   return (
     <Card className={cardClass}>

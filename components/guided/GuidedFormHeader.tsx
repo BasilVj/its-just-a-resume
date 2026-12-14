@@ -1,7 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
-import type { DraftStatus } from "@/types/guided-resume";
+import type { DraftStatus } from "@/types/guidedResume";
 
 type GuidedFormHeaderProps = {
   draftStatus: DraftStatus;

@@ -5,7 +5,7 @@ import { useState } from "react"
 import { HomeHeader } from "@/components/home/HomeHeader"
 import { ResumeListing } from "@/components/home/ResumeListing"
 import { ResumeSearch } from "@/components/home/ResumeSearch"
-import { resumes } from "@/data/resumes"
+import { useListedResumes } from "@/hooks/useResumeLibrary"
 import type { Resume, ResumeFilter, ResumeSort } from "@/types/resume"
 
 const matchesQuery = (resume: Resume, query: string) => {
@@ -32,6 +32,7 @@ export const HomeScreen = () => {
   const [query, setQuery] = useState("")
   const [filter, setFilter] = useState<ResumeFilter>("all")
   const [sort, setSort] = useState<ResumeSort>("edited")
+  const resumes = useListedResumes()
   const clearQuery = () => setQuery("")
 
   const searched = resumes.filter((resume) => matchesQuery(resume, query))
@@ -64,6 +65,8 @@ export const HomeScreen = () => {
         <ResumeListing
           resumes={visibleResumes}
           query={query}
+          filter={filter}
+          emptyLibrary={resumes.length === 0}
           onClear={clearQuery}
         />
       </section>

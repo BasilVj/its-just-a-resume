@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { downloadPdf } from "@/lib/download-pdf"
+import { downloadPdf } from "@/lib/downloadPdf"
 
 type PreviewActionsProps = {
   source: string

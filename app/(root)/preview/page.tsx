@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 
 import { PreviewWorkspace } from "@/components/preview/PreviewWorkspace"
@@ -8,7 +9,11 @@ export const metadata: Metadata = {
 }
 
 const PreviewPage = () => {
-  return <PreviewWorkspace />
+  return (
+    <Suspense fallback={null}>
+      <PreviewWorkspace />
+    </Suspense>
+  )
 }
 
 export default PreviewPage

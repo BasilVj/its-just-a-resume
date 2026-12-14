@@ -1,16 +1,13 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
 
-import { useTexCompile } from "@/hooks/use-tex-compile"
-import { createEmptyDraft } from "@/lib/guided-resume/draft"
-import {
-  commitTexToPreview,
-  resetActiveDraft,
-  takeImportedTex,
-} from "@/lib/guided-resume/storage"
-import { buildResumeTex } from "@/lib/latex/build-resume-tex"
+import { useTexCompile } from "@/hooks/useTexCompile"
+import { useListedResumeCount } from "@/hooks/useResumeLibrary"
+import { createEmptyDraft } from "@/lib/guidedResume/draft"
+import { buildResumeTex } from "@/lib/latex/buildResumeTex"
+import { loadResume, newResume, saveResume } from "@/lib/resumeLibrary/storage"
 import { getVaultUsage } from "@/util/vault"
 
 import { LatexDocumentBar } from "./LatexDocumentBar"
@@ -23,6 +20,11 @@ const starterTex = buildResumeTex(createEmptyDraft())
 
 export const LatexFlow = () => {
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const resumeId = searchParams.get("id")
+  const [ready, setReady] = useState(false)
+  const creating = useRef(false)
+  const loadedId = useRef<string | null>(null)
   const [title, setTitle] = useState("")
   const [source, setSource] = useState(starterTex)
   const [previewOpen, setPreviewOpen] = useState(false)
@@ -31,12 +33,36 @@ export const LatexFlow = () => {
     initialStatus: "Ready to Compile",
     successStatus: "Ready to Compile",
   })
-  const slotsLeft = Math.max(0, getVaultUsage().remaining)
+  const slotsLeft = Math.max(0, getVaultUsage(useListedResumeCount()).remaining)
 
   useEffect(() => {
-    const imported = takeImportedTex()
-    if (imported != null) setSource(imported)
-  }, [])
+    if (!resumeId || loadResume(resumeId)?.kind !== "latex") {
+      if (creating.current) return
+      creating.current = true
+      const resume = newResume("latex")
+      saveResume(resume)
+      router.replace(`/resume/latex?id=${resume.id}`)
+      return
+    }
+    if (loadedId.current === resumeId) return
+    loadedId.current = resumeId
+    const saved = loadResume(resumeId)
+    if (!saved) return
+    setTitle(saved.title)
+    if (saved.tex) setSource(saved.tex)
+    setReady(true)
+  }, [resumeId, router])
+
+  useEffect(() => {
+    if (!ready || !resumeId) return
+    const timer = window.setTimeout(() => {
+      const saved = loadResume(resumeId)
+      if (!saved || saved.kind !== "latex") return
+      if (saved.title === title && saved.tex === source) return
+      saveResume({ ...saved, title, tex: source, updatedAt: Date.now() })
+    }, 400)
+    return () => window.clearTimeout(timer)
+  }, [ready, resumeId, title, source])
 
   const previewDraft = async () => {
     const result = await compile(source)
@@ -44,13 +70,29 @@ export const LatexFlow = () => {
   }
 
   const launch = () => {
-    commitTexToPreview(source)
-    router.push("/preview")
+    if (!resumeId) return
+    const saved = loadResume(resumeId)
+    if (!saved) return
+    saveResume({
+      ...saved,
+      title,
+      tex: source,
+      status: "completed",
+      updatedAt: Date.now(),
+    })
+    router.push(`/preview?id=${resumeId}`)
   }
 
   const switchToForm = () => {
-    resetActiveDraft()
-    router.push("/resume/form")
+    if (resumeId) {
+      const saved = loadResume(resumeId)
+      if (saved) {
+        saveResume({ ...saved, title, tex: source, updatedAt: Date.now() })
+      }
+    }
+    const resume = newResume("form")
+    saveResume(resume)
+    router.push(`/resume/form?id=${resume.id}`)
   }
 
   const importSource = (imported: string) => {
@@ -61,7 +103,22 @@ export const LatexFlow = () => {
   return (
     <div className="flex h-svh flex-col overflow-hidden bg-[#f7f7f5] text-foreground">
       <div className="mx-auto flex h-full w-full max-w-6xl min-h-0 flex-col px-4 py-5 sm:px-8 sm:py-6">
-        <LatexFlowHeader onExit={() => router.push("/")} />
+        <LatexFlowHeader
+          onExit={() => {
+            if (resumeId) {
+              const saved = loadResume(resumeId)
+              if (saved) {
+                saveResume({
+                  ...saved,
+                  title,
+                  tex: source,
+                  updatedAt: Date.now(),
+                })
+              }
+            }
+            router.push("/")
+          }}
+        />
         <LatexDocumentBar
           title={title}
           slotsLeft={slotsLeft}

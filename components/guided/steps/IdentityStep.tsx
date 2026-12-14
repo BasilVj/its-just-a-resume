@@ -1,5 +1,7 @@
 "use client";
 
+import { Globe } from "lucide-react";
+
 import { useGuidedResume } from "@/context/GuidedResumeProvider";
 import {
   GuidedField,
@@ -12,7 +14,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { Input } from "@/components/ui/input";
-import type { GuidedIdentity } from "@/types/guided-resume";
+import type { GuidedIdentity } from "@/types/guidedResume";
 
 const inputGroupClass =
   "h-auto rounded-lg border-neutral-200 bg-white shadow-none has-[[data-slot=input-group-control]:focus-visible]:border-emerald-600 has-[[data-slot=input-group-control]:focus-visible]:ring-emerald-500/20";
@@ -106,7 +108,21 @@ export const IdentityStep = () => {
           />
         </GuidedField>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <GuidedField label="Portfolio or GitHub URL" htmlFor="github">
+          <GuidedField label="Portfolio URL" htmlFor="portfolio">
+            <InputGroup className={inputGroupClass}>
+              <InputGroupAddon>
+                <Globe className="size-4 text-neutral-400" />
+              </InputGroupAddon>
+              <InputGroupInput
+                id="portfolio"
+                value={identity.portfolio}
+                placeholder="yourdomain.com"
+                onChange={(event) => update("portfolio", event.target.value)}
+                className="h-auto px-0 py-2.5 font-mono text-xs"
+              />
+            </InputGroup>
+          </GuidedField>
+          <GuidedField label="GitHub" htmlFor="github">
             <InputGroup className={inputGroupClass}>
               <InputGroupAddon>
                 <GitHubIcon />
@@ -120,6 +136,8 @@ export const IdentityStep = () => {
               />
             </InputGroup>
           </GuidedField>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <GuidedField label="LinkedIn Profile" htmlFor="linkedin">
             <InputGroup className={inputGroupClass}>
               <InputGroupAddon>

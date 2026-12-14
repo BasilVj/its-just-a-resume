@@ -6,7 +6,7 @@ import type {
   GuidedIdentity,
   GuidedProject,
   GuidedSkillCategory,
-} from "@/types/guided-resume"
+} from "@/types/guidedResume"
 
 export const emptyIdentity: GuidedIdentity = {
   fullName: "",
@@ -14,6 +14,7 @@ export const emptyIdentity: GuidedIdentity = {
   email: "",
   phone: "",
   location: "",
+  portfolio: "",
   github: "",
   linkedin: "",
 }
@@ -73,7 +74,7 @@ export const createProject = (): GuidedProject => {
     name: "",
     link: "",
     stack: "",
-    description: "",
+    bullets: [],
   }
 }
 
@@ -108,6 +109,7 @@ export const stripDraft = (draft: GuidedDraft): GuidedDraft => {
     email: draft.identity.email.trim(),
     phone: draft.identity.phone.trim(),
     location: draft.identity.location.trim(),
+    portfolio: draft.identity.portfolio.trim(),
     github: draft.identity.github.trim(),
     linkedin: draft.identity.linkedin.trim(),
   }
@@ -164,14 +166,14 @@ export const stripDraft = (draft: GuidedDraft): GuidedDraft => {
       name: item.name.trim(),
       link: item.link.trim(),
       stack: item.stack.trim(),
-      description: item.description.trim(),
+      bullets: item.bullets.map((bullet) => bullet.trim()).filter(Boolean),
     }))
     .filter(
       (item) =>
         filled(item.name) ||
         filled(item.link) ||
         filled(item.stack) ||
-        filled(item.description)
+        item.bullets.length > 0
     )
 
   const customSections = draft.customSections

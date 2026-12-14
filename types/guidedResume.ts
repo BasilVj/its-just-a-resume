@@ -6,6 +6,7 @@ export type GuidedIdentity = {
   email: string
   phone: string
   location: string
+  portfolio: string
   github: string
   linkedin: string
 }
@@ -41,7 +42,7 @@ export type GuidedProject = {
   name: string
   link: string
   stack: string
-  description: string
+  bullets: string[]
 }
 
 export type GuidedCustomSection = {

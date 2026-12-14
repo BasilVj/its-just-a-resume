@@ -7,8 +7,8 @@ import {
   createSkillCategory,
   emptyIdentity,
   stripDraft,
-} from "@/lib/guided-resume/draft"
-import type { GuidedDraft } from "@/types/guided-resume"
+} from "@/lib/guidedResume/draft"
+import type { GuidedDraft } from "@/types/guidedResume"
 
 const text = z.string().catch("")
 
@@ -45,7 +45,7 @@ const projectItemSchema = z.object({
   name: required("Project name is required"),
   link: z.string(),
   stack: z.string(),
-  description: z.string(),
+  bullets: z.array(z.string()),
 })
 
 const identitySchema = z.object({
@@ -58,12 +58,24 @@ const identitySchema = z.object({
     .email("Enter a valid email"),
   phone: z.string(),
   location: z.string(),
+  portfolio: z.string(),
   github: z.string(),
   linkedin: z.string(),
 })
 
 const withId = <T extends { id: string }>(item: T): T => {
   return item.id ? item : { ...item, id: crypto.randomUUID() }
+}
+
+const isGithubUrl = (value: string) => {
+  return /github\.com/i.test(value)
+}
+
+const descriptionToBullets = (description: string | undefined) => {
+  return (description ?? "")
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean)
 }
 
 export const storedDraftSchema = z.object({
@@ -77,7 +89,18 @@ export const storedDraftSchema = z.object({
       phone: text,
       location: text,
       github: text,
+      portfolio: z.string().optional(),
       linkedin: text,
+    })
+    .transform((identity) => {
+      if (identity.portfolio !== undefined) {
+        return { ...identity, portfolio: identity.portfolio }
+      }
+      const github = identity.github.trim()
+      if (github && !isGithubUrl(github)) {
+        return { ...identity, github: "", portfolio: github }
+      }
+      return { ...identity, portfolio: "" }
     })
     .catch({ ...emptyIdentity }),
   experience: z
@@ -129,9 +152,21 @@ export const storedDraftSchema = z.object({
           name: text,
           link: text,
           stack: text,
-          description: text,
+          description: z.string().optional(),
+          bullets: z.array(text).optional(),
         })
-        .transform(withId)
+        .transform((project) =>
+          withId({
+            id: project.id,
+            name: project.name,
+            link: project.link,
+            stack: project.stack,
+            bullets:
+              project.bullets !== undefined
+                ? project.bullets
+                : descriptionToBullets(project.description),
+          })
+        )
     )
     .catch([]),
   customSections: z

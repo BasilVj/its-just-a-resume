@@ -1,4 +1,4 @@
-import { stripDraft } from "@/lib/guided-resume/draft"
+import { stripDraft } from "@/lib/guidedResume/draft"
 import type {
   GuidedCustomSection,
   GuidedDraft,
@@ -6,7 +6,7 @@ import type {
   GuidedExperience,
   GuidedIdentity,
   GuidedSkillCategory,
-} from "@/types/guided-resume"
+} from "@/types/guidedResume"
 
 export type ResumeLinkLabel = "GitHub" | "Live Link"
 
@@ -15,7 +15,7 @@ export type ResumeProject = {
   link: string
   linkLabel: ResumeLinkLabel | null
   stack: string
-  description: string
+  bullets: string[]
 }
 
 export type ResumeDocument = {
@@ -51,7 +51,7 @@ export const toResumeDocument = (draft: GuidedDraft): ResumeDocument => {
       link: project.link,
       linkLabel: linkLabel(project.link),
       stack: project.stack,
-      description: project.description,
+      bullets: project.bullets,
     })),
   }
 }

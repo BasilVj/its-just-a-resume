@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Kbd } from "@/components/ui/kbd";
-import { clearImportedTex, resetActiveDraft } from "@/lib/guided-resume/storage";
+import { newResume, saveResume } from "@/lib/resumeLibrary/storage";
 
 type CreateResumeDialogProps = {
   open: boolean;
@@ -36,15 +36,17 @@ export const CreateResumeDialog = ({
   const router = useRouter();
 
   const startGuidedFlow = () => {
-    resetActiveDraft();
+    const resume = newResume("form");
+    saveResume(resume);
     onOpenChange(false);
-    router.push("/resume/form");
+    router.push(`/resume/form?id=${resume.id}`);
   };
 
   const startLatexFlow = () => {
-    clearImportedTex();
+    const resume = newResume("latex");
+    saveResume(resume);
     onOpenChange(false);
-    router.push("/resume/latex");
+    router.push(`/resume/latex?id=${resume.id}`);
   };
 
   return (

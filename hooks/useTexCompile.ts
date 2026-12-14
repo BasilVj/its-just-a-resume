@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 
-import { compileTex } from "@/lib/compile-tex"
+import { compileTex } from "@/lib/compileTex"
 import type { CompileTexResult } from "@/types/compiler"
 
 type UseTexCompileOptions = {

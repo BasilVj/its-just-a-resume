@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useGuidedResume } from "@/context/GuidedResumeProvider";
 import { EducationStep } from "@/components/guided/steps/EducationStep";
 import { ExperienceStep } from "@/components/guided/steps/ExperienceStep";
 import { IdentityStep } from "@/components/guided/steps/IdentityStep";
 import { ProjectsStep } from "@/components/guided/steps/ProjectsStep";
 import { SkillsStep } from "@/components/guided/steps/SkillsStep";
-import { validateStep } from "@/lib/guided-resume/schema";
-import { commitTexToPreview } from "@/lib/guided-resume/storage";
-import { buildResumeTex } from "@/lib/latex/build-resume-tex";
-import type { GuidedDraft } from "@/types/guided-resume";
+import { validateStep } from "@/lib/guidedResume/schema";
+import { buildResumeTex } from "@/lib/latex/buildResumeTex";
+import { loadResume, newResume, saveResume } from "@/lib/resumeLibrary/storage";
+import type { GuidedDraft } from "@/types/guidedResume";
 import { clampStep } from "@/util/guidedResume";
 import { resumeSections } from "@/data/resumeSections";
 import { GuidedFormHeader } from "./GuidedFormHeader";
@@ -36,6 +36,9 @@ const renderStep = (step: number) => {
 
 export const GuidedFlow = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const resumeId = searchParams.get("id");
+  const creating = useRef(false);
   const { draft, setDraft, setErrors, draftStatus, flushDraft } =
     useGuidedResume();
   const step = clampStep(draft.step);
@@ -68,9 +71,28 @@ export const GuidedFlow = () => {
   };
 
   const openInWorkspace = (next: GuidedDraft) => {
-    commitTexToPreview(buildResumeTex(next));
-    router.push("/preview");
+    if (!resumeId) return;
+    flushDraft(next);
+    const saved = loadResume(resumeId);
+    if (!saved) return;
+    saveResume({
+      ...saved,
+      draft: next,
+      tex: buildResumeTex(next),
+      status: "completed",
+      updatedAt: Date.now(),
+    });
+    router.push(`/preview?id=${resumeId}`);
   };
+
+  useEffect(() => {
+    if (resumeId && loadResume(resumeId)?.kind === "form") return;
+    if (creating.current) return;
+    creating.current = true;
+    const resume = newResume("form");
+    saveResume(resume);
+    router.replace(`/resume/form?id=${resume.id}`);
+  }, [resumeId, router]);
 
   const handleSkip = () => {
     if (isLast) {

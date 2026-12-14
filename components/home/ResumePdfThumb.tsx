@@ -1,12 +1,9 @@
 "use client"
 
 import { ResumePdfView } from "@/components/preview/ResumePdfView"
-import { useCompiledPdf } from "@/hooks/use-tex-compile"
-import { previewToTex } from "@/lib/latex/preview-tex"
-import type { ResumePreview } from "@/types/resume"
+import { useCompiledPdf } from "@/hooks/useTexCompile"
 
-export const ResumePdfThumb = ({ preview }: { preview: ResumePreview }) => {
-  const source = previewToTex(preview)
+export const ResumePdfThumb = ({ source }: { source: string }) => {
   const { pdf, status } = useCompiledPdf(source)
 
   return (

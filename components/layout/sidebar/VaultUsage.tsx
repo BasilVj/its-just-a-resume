@@ -1,7 +1,10 @@
+"use client"
+
+import { useListedResumeCount } from "@/hooks/useResumeLibrary"
 import { getVaultUsage } from "@/util/vault"
 
 export const VaultUsage = () => {
-  const { used, cap, usedPercent } = getVaultUsage()
+  const { used, cap, usedPercent } = getVaultUsage(useListedResumeCount())
 
   return (
     <div className="flex flex-col gap-2 rounded-2xl border border-neutral-200/70 bg-neutral-50/80 p-3.5 group-data-[collapsible=icon]:hidden">
