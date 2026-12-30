@@ -17,6 +17,7 @@ export const emptyIdentity: GuidedIdentity = {
   portfolio: "",
   github: "",
   linkedin: "",
+  summary: "",
 }
 
 export const createId = () => {
@@ -112,6 +113,7 @@ export const stripDraft = (draft: GuidedDraft): GuidedDraft => {
     portfolio: draft.identity.portfolio.trim(),
     github: draft.identity.github.trim(),
     linkedin: draft.identity.linkedin.trim(),
+    summary: (draft.identity.summary ?? "").trim(),
   }
 
   const experience = draft.experience

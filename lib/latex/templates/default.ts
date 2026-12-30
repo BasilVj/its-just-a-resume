@@ -120,7 +120,11 @@ const section = (title: string, body: string) => {
   return `% ${title}\n\\section*{${title}}\n\n${body}`
 }
 
-const contactLine = (identity: ResumeDocument["identity"]) => {
+const joinContactItems = (items: string[]) => {
+  return items.join(" \\hspace{1em}\n    ")
+}
+
+const contactDetailsLine = (identity: ResumeDocument["identity"]) => {
   const items: string[] = []
 
   if (identity.email) {
@@ -136,6 +140,13 @@ const contactLine = (identity: ResumeDocument["identity"]) => {
   if (identity.location) {
     items.push(`\\faGlobe\\ \\location`)
   }
+
+  return joinContactItems(items)
+}
+
+const profileLinksLine = (identity: ResumeDocument["identity"]) => {
+  const items: string[] = []
+
   if (identity.linkedin) {
     items.push(
       `\\href{${hrefTarget(identity.linkedin, "https")}}{\\faLinkedin\\ LinkedIn}`
@@ -152,7 +163,7 @@ const contactLine = (identity: ResumeDocument["identity"]) => {
     )
   }
 
-  return items.join(" \\hspace{1em}\n    ")
+  return joinContactItems(items)
 }
 
 const header = (identity: ResumeDocument["identity"]) => {
@@ -162,13 +173,27 @@ const header = (identity: ResumeDocument["identity"]) => {
     lines.push("    \\vspace{4pt}")
     lines.push("    \\textit{\\large \\jobtitle} \\\\")
   }
-  const contact = contactLine(identity)
-  if (contact) {
+
+  const details = contactDetailsLine(identity)
+  const links = profileLinksLine(identity)
+  if (details || links) {
     lines.push("    \\vspace{2pt}")
-    lines.push(`    ${contact}`)
+  }
+  if (details && links) {
+    lines.push(`    ${details} \\\\`)
+    lines.push("    \\vspace{2pt}")
+    lines.push(`    ${links}`)
+  } else if (details) {
+    lines.push(`    ${details}`)
+  } else if (links) {
+    lines.push(`    ${links}`)
   }
 
   return `% Header\n\\begin{center}\n${lines.join("\n")}\n\\end{center}\n\n\\vspace{0cm}`
+}
+
+const summarySection = (summary: string) => {
+  return section("Professional Summary", escapeBlock(summary))
 }
 
 const skillsSection = (skills: GuidedSkillCategory[]) => {
@@ -252,6 +277,9 @@ const personalCommands = (identity: ResumeDocument["identity"]) => {
 const renderDefaultResume = (document: ResumeDocument) => {
   const blocks = [header(document.identity)]
 
+  if (document.identity.summary) {
+    blocks.push(summarySection(document.identity.summary))
+  }
   if (document.skills.length > 0) blocks.push(skillsSection(document.skills))
   if (document.experience.length > 0) {
     blocks.push(experienceSection(document.experience))

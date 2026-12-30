@@ -61,6 +61,7 @@ const identitySchema = z.object({
   portfolio: z.string(),
   github: z.string(),
   linkedin: z.string(),
+  summary: z.string(),
 })
 
 const withId = <T extends { id: string }>(item: T): T => {
@@ -91,16 +92,18 @@ export const storedDraftSchema = z.object({
       github: text,
       portfolio: z.string().optional(),
       linkedin: text,
+      summary: text,
     })
     .transform((identity) => {
+      const summary = identity.summary ?? ""
       if (identity.portfolio !== undefined) {
-        return { ...identity, portfolio: identity.portfolio }
+        return { ...identity, portfolio: identity.portfolio, summary }
       }
       const github = identity.github.trim()
       if (github && !isGithubUrl(github)) {
-        return { ...identity, github: "", portfolio: github }
+        return { ...identity, github: "", portfolio: github, summary }
       }
-      return { ...identity, portfolio: "" }
+      return { ...identity, portfolio: "", summary }
     })
     .catch({ ...emptyIdentity }),
   experience: z

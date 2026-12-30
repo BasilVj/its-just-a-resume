@@ -9,6 +9,7 @@ export type GuidedIdentity = {
   portfolio: string
   github: string
   linkedin: string
+  summary: string
 }
 
 export type GuidedExperience = {

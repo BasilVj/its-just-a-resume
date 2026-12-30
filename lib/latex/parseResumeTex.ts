@@ -234,6 +234,7 @@ const readIdentity = (tex: string): GuidedIdentity | null => {
     portfolio: readCommand(tex, "portfolio") ?? "",
     github: readCommand(tex, "github") ?? "",
     linkedin: readCommand(tex, "linkedin") ?? "",
+    summary: "",
   }
 }
 
@@ -271,7 +272,9 @@ export const parseResumeTex = (
 
   for (const section of split.sections) {
     const content = stripCommentLines(section.content)
-    if (section.title === "Skills") {
+    if (section.title === "Professional Summary") {
+      identity.summary = parseCustom(section.title, content).body
+    } else if (section.title === "Skills") {
       const parsed = readList(content, "\\resumeSkill", 2, skillFrom)
       if (!parsed) return { ok: false }
       skills.push(...parsed)

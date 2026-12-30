@@ -14,6 +14,7 @@ import {
   InputGroupInput,
 } from "@/components/ui/input-group";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import type { GuidedIdentity } from "@/types/guidedResume";
 
 const inputGroupClass =
@@ -153,6 +154,16 @@ export const IdentityStep = () => {
             </InputGroup>
           </GuidedField>
         </div>
+        <GuidedField label="Professional Summary" htmlFor="professional-summary">
+          <Textarea
+            id="professional-summary"
+            rows={5}
+            value={identity.summary ?? ""}
+            placeholder="A short overview of your experience, strengths, and the kind of work you want to do."
+            onChange={(event) => update("summary", event.target.value)}
+            className={`${guidedInputClass} min-h-28 resize-none`}
+          />
+        </GuidedField>
       </div>
     </div>
   );
